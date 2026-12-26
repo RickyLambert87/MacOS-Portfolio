@@ -3,27 +3,28 @@ import WindowWrapper from "#hoc/WindowWrapper";
 import useWindowStore from "#store/window";
 
 const Text = () => {
-  const { windows } = useWindowStore();
-  const data = windows.txtfile.data;
+  const data = useWindowStore((state) => state.windows.txtfile.data);
 
   if (!data) return null;
 
   return (
     <>
-      <div id="window-header">
+      <div className="window-header">
         <WindowControls target="txtfile" />
         <h2>{data.name}</h2>
       </div>
-      <div className="p-5 space-y-6 bg-white">
+      <div className="p-5 space-y-5 bg-white max-h-[70vh] overflow-y-auto">
         {data.image && (
           <img
             src={data.image}
             alt={data.name}
-            className="w-full h-auto border-4 rounded-full mb-2"
+            className="w-36 h-36 mx-auto object-cover border-4 border-gray-100 rounded-full shadow-sm"
           />
         )}
         {data.subtitle && (
-          <h3 className="text-lg font-semibold">{data.subtitle}</h3>
+          <h3 className="text-lg font-semibold text-gray-900">
+            {data.subtitle}
+          </h3>
         )}
         {data.description && data.description.length > 0 && (
           <div className="space-y-3 leading-relaxed text-base text-gray-800">

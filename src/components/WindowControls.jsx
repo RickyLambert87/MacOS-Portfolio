@@ -1,16 +1,34 @@
-import useWindowStore from '#store/window'
-import React from 'react'
+import useWindowStore from "#store/window";
 
 const WindowControls = ({ target }) => {
-  const { closeWindow} = useWindowStore()
-  return (
-    <div id='window-controls'>
-      <div className="close" onClick={() => closeWindow(target)} />
-      <div className="minimize" onClick={() => closeWindow(target)}/>
-      <div className="maximize"/>
-      
-    </div>
-  )
-}
+  const closeWindow = useWindowStore((state) => state.closeWindow);
 
-export default WindowControls
+  const stopDrag = (event) => {
+    event.stopPropagation();
+  };
+
+  return (
+    <div className="window-controls" onMouseDown={stopDrag}>
+      <button
+        type="button"
+        className="close"
+        aria-label={`Close ${target} window`}
+        onClick={() => closeWindow(target)}
+      />
+      <button
+        type="button"
+        className="minimize"
+        aria-label={`Minimise ${target} window`}
+        onClick={() => closeWindow(target)}
+      />
+      <button
+        type="button"
+        className="maximize"
+        aria-label={`Maximise ${target} window`}
+        disabled
+      />
+    </div>
+  );
+};
+
+export default WindowControls;

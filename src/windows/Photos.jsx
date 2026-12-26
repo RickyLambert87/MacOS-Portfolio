@@ -1,16 +1,16 @@
-import { WindowControls } from "#components"
-import { gallery, photosLinks } from "#constants"
-import WindowWrapper from "#hoc/WindowWrapper"
-import useWindowStore from "#store/window"
-import { Search, Share2 } from "lucide-react"
+import { WindowControls } from "#components";
+import { gallery, photosLinks } from "#constants";
+import WindowWrapper from "#hoc/WindowWrapper";
+import useWindowStore from "#store/window";
+import { Search, Share2 } from "lucide-react";
 
 const Photos = () => {
-  const { openWindow } = useWindowStore()
+  const openWindow = useWindowStore((state) => state.openWindow);
 
   return (
     <>
-      <div id="window-header">
-        <WindowControls target='photos' />
+      <div className="window-header">
+        <WindowControls target="photos" />
         <h2 className="font-bold text-sm">Photos</h2>
         <div className="flex items-center gap-2">
           <Share2 className="icon" />
@@ -18,14 +18,16 @@ const Photos = () => {
         </div>
       </div>
 
-      <div className="flex h-full">
+      <div className="flex flex-1 min-h-0">
         <div className="sidebar">
           <div className="mb-5">
-            <h3 className="text-xs font-semibold text-gray-400 mb-3 px-3">Library</h3>
+            <h3 className="text-xs font-semibold text-gray-400 mb-3 px-3">
+              Library
+            </h3>
             <ul>
               {photosLinks.map(({ id, icon, title }) => (
                 <li key={id}>
-                  <img src={icon} alt={title} />
+                  <img src={icon} alt="" aria-hidden="true" />
                   <p>{title}</p>
                 </li>
               ))}
@@ -39,13 +41,13 @@ const Photos = () => {
             <p className="text-sm text-gray-500">{gallery.length} photos</p>
           </div>
           <ul className="gallery-grid">
-            {gallery.map(({ id, img }) => (
+            {gallery.map(({ id, img, title }) => (
               <li
                 key={id}
                 onClick={() =>
                   openWindow("imgfile", {
                     id,
-                    name: `Gallery ${id}`,
+                    name: title || `Gallery ${id}`,
                     icon: "/images/image.png",
                     kind: "file",
                     fileType: "img",
@@ -53,16 +55,16 @@ const Photos = () => {
                   })
                 }
               >
-                <img src={img} alt={`Gallery ${id}`} />
+                <img src={img} alt={title || `Gallery ${id}`} loading="lazy" />
               </li>
             ))}
           </ul>
         </div>
       </div>
     </>
-  )
-}
+  );
+};
 
-const PhotoWindow = WindowWrapper(Photos, "photos")
+const PhotoWindow = WindowWrapper(Photos, "photos");
 
-export default PhotoWindow
+export default PhotoWindow;

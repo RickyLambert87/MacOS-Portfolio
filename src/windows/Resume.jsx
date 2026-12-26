@@ -1,37 +1,75 @@
-import { WindowControls } from '#components';
-import WindowWrapper from '#hoc/WindowWrapper';
-import { Download } from 'lucide-react';
+import { useState } from "react";
+import { WindowControls } from "#components";
+import WindowWrapper from "#hoc/WindowWrapper";
+import { Download } from "lucide-react";
+import { Document, Page, pdfjs } from "react-pdf";
 
-import {Document, Page, pdfjs } from 'react-pdf';
-
-import 'react-pdf/dist/Page/AnnotationLayer.css';
-import 'react-pdf/dist/Page/TextLayer.css';
+import "react-pdf/dist/Page/AnnotationLayer.css";
+import "react-pdf/dist/Page/TextLayer.css";
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
-  `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`
+  "pdfjs-dist/build/pdf.worker.min.mjs",
+  import.meta.url
 ).toString();
 
 const Resume = () => {
+  const [numPages, setNumPages] = useState(1);
+
   return (
     <>
-      <div id="window-header">
+      <div className="window-header">
         <WindowControls target="resume" />
         <h2>Resume.pdf</h2>
-        <a href="files/resume.pdf" download className='cursor-pointer ' title='Download Resume'>
-          <Download className='icon' />
+        <a
+          href="/files/resume.pdf"
+          download
+          className="cursor-pointer"
+          title="Download Resume"
+          aria-label="Download Resume PDF"
+          onMouseDown={(event) => event.stopPropagation()}
+        >
+          <Download className="icon" />
         </a>
       </div>
-      <Document file="files/resume.pdf" 
-          >
-        <Page
-          pageNumber={1}
-          width={550}
-          renderTextLayer
-          renderAnnootationLayer
-        />
-      </Document>
+      <div className="max-h-[75vh] overflow-y-auto bg-gray-100 p-2">
+        <Document
+          file="/files/resume.pdf"
+          onLoadSuccess={({ numPages: loadedPages }) =>
+            setNumPages(loadedPages)
+          }
+          loading={
+            <p className="p-8 text-sm text-gray-500 text-center">
+              Loading resume…
+            </p>
+          }
+          error={
+            <div className="p-8 text-sm text-gray-600 text-center space-y-3">
+              <p>Could not preview the PDF right now.</p>
+              <a
+                href="/files/resume.pdf"
+                download
+                className="inline-block px-4 py-2 rounded-lg bg-blue-600 text-white font-medium"
+              >
+                Download Resume.pdf
+              </a>
+            </div>
+          }
+        >
+          {Array.from({ length: numPages }, (_, index) => (
+            <Page
+              key={`page_${index + 1}`}
+              pageNumber={index + 1}
+              width={550}
+              renderTextLayer
+              renderAnnotationLayer
+              className="mb-2 shadow-sm"
+            />
+          ))}
+        </Document>
+      </div>
     </>
-  )
-}
-const ResumeWindow = WindowWrapper(Resume, 'resume');
-export default ResumeWindow
+  );
+};
+
+const ResumeWindow = WindowWrapper(Resume, "resume");
+export default ResumeWindow;
