@@ -105,8 +105,10 @@ const MobileContactApp = ({ onGoHome }) => {
             rel="noopener noreferrer"
             className="min-h-[62px] px-4 py-3 flex items-center gap-3.5 active:bg-gray-50 transition-colors"
           >
-            <span className="size-10 rounded-xl bg-[#18181b] flex items-center justify-center shrink-0">
-              <img src={asset("/icons/github.svg")} alt="" className="size-5" />
+            <span className="size-10 rounded-xl bg-[#18181b] flex items-center justify-center shrink-0 text-white">
+              <svg viewBox="0 0 24 24" className="size-5 fill-current" aria-hidden="true">
+                <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.475 2 2 6.475 2 12c0 4.425 2.862 8.163 6.838 9.488.5.087.687-.213.687-.476 0-.237-.012-1.025-.012-1.862-2.513.462-3.163-.613-3.363-1.175-.112-.288-.6-1.175-1.025-1.413-.35-.187-.85-.65-.012-.662.787-.013 1.35.725 1.537 1.025.9 1.512 2.338 1.087 2.913.825.087-.65.35-1.088.637-1.338-2.225-.25-4.55-1.112-4.55-4.937 0-1.088.388-1.988 1.025-2.688-.1-.25-.45-1.275.1-2.65 0 0 .838-.262 2.75 1.025a9.28 9.28 0 0 1 2.5-.337c.85 0 1.7.112 2.5.337 1.912-1.3 2.75-1.025 2.75-1.025.55 1.375.2 2.4.1 2.65.637.7 1.025 1.588 1.025 2.688 0 3.837-2.337 4.687-4.562 4.937.362.313.675.913.675 1.85 0 1.338-.013 2.413-.013 2.75 0 .263.188.575.688.475A10.013 10.013 0 0 0 22 12c0-5.525-4.475-10-10-10Z" />
+              </svg>
             </span>
             <div className="min-w-0 flex-1">
               <p className="text-[11px] font-medium text-gray-500">GitHub</p>
