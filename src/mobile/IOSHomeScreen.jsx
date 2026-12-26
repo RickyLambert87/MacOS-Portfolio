@@ -18,7 +18,7 @@ const featuredProjects = locations.work?.children ?? [];
 
 const IOSHomeScreen = ({ onOpenApp, onOpenProject }) => {
   return (
-    <div className="w-full h-full flex flex-col justify-between bg-gradient-to-b from-black/25 via-transparent to-black/45">
+    <div className="w-full h-full flex flex-col justify-between bg-gradient-to-b from-black/15 via-transparent to-black/30">
       <IOSStatusBar tone="light" />
 
       <div className="flex-1 min-h-0 overflow-y-auto px-5 pt-2 pb-3 flex flex-col gap-5 max-w-[430px] w-full mx-auto">

@@ -14,6 +14,14 @@ body {
   background-position: center;
 }
 
+@media (max-width: 767px) {
+  html,
+  body {
+    background-color: #050b1f;
+    background-image: url("/images/iphone-wallpaper.svg");
+  }
+}
+
 @theme {
   --font-georama: "Georama", sans-serif;
   --font-roboto: "Roboto Mono", monospace;
@@ -386,7 +394,7 @@ body {
       @apply p-4 bg-gray-100 max-h-[72vh] overflow-y-auto flex justify-center;
 
       img {
-        @apply max-w-full max-h-[68vh] object-contain object-center rounded;
+        @apply w-full max-h-[68vh] object-contain object-center rounded;
       }
     }
   }
