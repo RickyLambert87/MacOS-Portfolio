@@ -376,6 +376,51 @@ const WORK_LOCATION = {
         },
       ],
     },
+
+    // ▶ Project 4
+    {
+      id: 8,
+      name: "Boutique Storefront Template",
+      icon: "/images/folder.png",
+      kind: "folder",
+      position: "top-52 left-80",
+      windowPosition: "top-[5vh] left-20",
+      children: [
+        {
+          id: 1,
+          name: "Boutique Storefront.txt",
+          icon: "/images/txt.png",
+          kind: "file",
+          fileType: "txt",
+          position: "top-5 left-10",
+          subtitle: "White-Label Full-Stack E-Commerce Template",
+          description: [
+            "Boutique Storefront Template is a customisable, client-ready full-stack online shop built with React, Vite, Tailwind CSS, Express, MongoDB, Cloudinary, and Stripe.",
+            "Shop owners can rebrand the entire site directly from the Admin Dashboard without touching code—uploading their logo, renaming the store, switching between 5 curated accessible colour themes with live preview, editing categories and cover photos, and updating delivery, returns, and privacy policies.",
+            "Checkout is engineered for real-world security: prices and stock are verified on the server from MongoDB, Stripe Checkout dynamically supports Card, Apple Pay, Google Pay, PayPal, and Revolut Pay alongside shipping address collection, and a signed Stripe webhook handles idempotent order fulfilment.",
+            "Includes a complete 5-tab Admin Dashboard covering product creation, product editing with In Stock / Sold Out controls, customer order management with shipping details, live Store Settings, and 7-day sales analytics.",
+          ],
+        },
+        {
+          id: 2,
+          name: "boutique-storefront.github",
+          icon: "/images/safari.png",
+          kind: "file",
+          fileType: "url",
+          href: "https://github.com/RickyLambert87/boutique-storefront-template",
+          position: "top-10 right-20",
+        },
+        {
+          id: 4,
+          name: "storefront-preview.webp",
+          icon: "/images/boutique-storefront.webp",
+          kind: "file",
+          fileType: "img",
+          position: "top-52 left-10",
+          imageUrl: "/images/boutique-storefront.webp",
+        },
+      ],
+    },
   ],
 };
 
