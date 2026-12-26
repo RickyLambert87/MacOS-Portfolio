@@ -12,6 +12,11 @@ const navLinks = [
     type: "games",
   },
   {
+    id: 5,
+    name: "About Me",
+    type: "about",
+  },
+  {
     id: 3,
     name: "Contact",
     type: "contact",

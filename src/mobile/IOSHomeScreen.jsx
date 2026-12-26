@@ -84,22 +84,17 @@ const IOSHomeScreen = ({ onOpenApp, onOpenProject }) => {
                 className="flex flex-col items-center gap-1.5 group cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-400 rounded-2xl"
               >
                 <span
-                  className={`size-[58px] rounded-[15px] flex items-center justify-center transition-transform duration-150 active:scale-90 shadow-lg overflow-hidden ${
+                  className={`size-[58px] rounded-[15px] flex items-center justify-center transition-transform duration-150 active:scale-90 overflow-hidden ${
                     framed
-                      ? "bg-white/15 backdrop-blur-xl border border-white/25 p-2"
-                      : ""
+                      ? "bg-white/15 backdrop-blur-xl border border-white/25 p-2 shadow-lg"
+                      : custom === "about"
+                        ? "p-[5px]"
+                        : ""
                   }`}
                 >
                   {custom === "about" ? (
-                    <span className="size-full rounded-[15px] bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-600 flex items-center justify-center text-white border border-white/25">
-                      <User className="size-7 stroke-[2]" />
-                    </span>
-                  ) : custom === "resume" ? (
-                    <span className="size-full rounded-[15px] bg-gradient-to-br from-rose-500 to-red-600 flex flex-col items-center justify-center text-white border border-white/25">
-                      <FileText className="size-6 stroke-[2]" />
-                      <span className="text-[9px] font-bold tracking-wider uppercase mt-0.5">
-                        PDF
-                      </span>
+                    <span className="size-full rounded-[12px] bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-600 flex items-center justify-center text-white border border-white/25 shadow-lg">
+                      <User className="size-6 stroke-[2]" />
                     </span>
                   ) : (
                     <img

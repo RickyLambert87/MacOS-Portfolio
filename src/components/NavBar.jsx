@@ -21,6 +21,18 @@ const NavBar = () => {
       openWindow("finder");
       return;
     }
+    if (type === "about") {
+      const aboutTxt = locations.about?.children?.find(
+        (item) => item.fileType === "txt"
+      );
+      if (aboutTxt) {
+        openWindow("txtfile", aboutTxt);
+      } else {
+        setActiveLocation(locations.about);
+        openWindow("finder");
+      }
+      return;
+    }
     if (type === "finder") {
       setActiveLocation(locations.work);
     }
