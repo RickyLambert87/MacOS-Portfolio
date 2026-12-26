@@ -11,7 +11,7 @@ const Resume = () => {
     <>
       <div className="window-header">
         <WindowControls target="resume" />
-        <h2>Ricky Lambert &mdash; Curriculum Vitae</h2>
+        <h2>Ricky &mdash; Curriculum Vitae</h2>
         <div
           className="flex items-center gap-2"
           onMouseDown={(event) => event.stopPropagation()}
@@ -28,7 +28,7 @@ const Resume = () => {
           </a>
           <a
             href={RESUME_PDF_URL}
-            download="Ricky-Lambert-CV.pdf"
+            download="Ricky-CV.pdf"
             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-gray-900 hover:bg-gray-800 text-xs font-medium text-white transition-colors"
             title="Download CV PDF"
           >

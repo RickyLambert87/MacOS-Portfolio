@@ -348,14 +348,14 @@ const techStack = [
 
 const CONTACT_EMAIL = "manlikelam7@gmail.com";
 const GITHUB_URL = "https://github.com/RickyLambert87";
-const GITHUB_HANDLE = "@RickyLambert87";
+const GITHUB_HANDLE = "GitHub";
 const PORTFOLIO_URL = "https://rickylambert87.github.io/MacOS-Portfolio/";
 
 const socials = [
   {
     id: 1,
     text: "GitHub",
-    handle: "github.com/RickyLambert87",
+    handle: "GitHub Profile",
     description: "Public repositories, source code & live previews",
     icon: "/icons/github.svg",
     bg: "#18181b",

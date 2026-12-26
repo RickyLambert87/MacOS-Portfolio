@@ -14,7 +14,7 @@ const MobileResumeApp = ({ onGoHome }) => {
       rightAction={
         <a
           href={RESUME_PDF_URL}
-          download="Ricky-Lambert-CV.pdf"
+          download="Ricky-CV.pdf"
           aria-label="Download CV PDF"
           className="min-h-[44px] px-2 inline-flex items-center gap-1 text-sm font-semibold text-[#007AFF] active:opacity-60"
         >
@@ -27,7 +27,7 @@ const MobileResumeApp = ({ onGoHome }) => {
         <div className="grid grid-cols-2 gap-2.5">
           <a
             href={RESUME_PDF_URL}
-            download="Ricky-Lambert-CV.pdf"
+            download="Ricky-CV.pdf"
             className="min-h-[44px] rounded-xl bg-[#007AFF] text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm active:scale-[0.98] transition-transform"
           >
             <Download className="size-4" />

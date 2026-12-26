@@ -125,7 +125,7 @@ const ResumeSheet = ({ compact = false }) => {
               compact ? "text-2xl" : "text-[26px]"
             } font-bold tracking-[0.04em] text-[#0f172a] leading-tight`}
           >
-            RICKY LAMBERT
+            RICKY
           </h1>
           <p className="text-xs font-medium text-gray-600">
             United Kingdom &middot; Open to Junior &amp; Remote Roles
@@ -153,7 +153,7 @@ const ResumeSheet = ({ compact = false }) => {
             rel="noopener noreferrer"
             className="text-blue-700 hover:underline font-medium"
           >
-            github.com/RickyLambert87
+            GitHub Profile
           </a>
           <span className="text-gray-300" aria-hidden="true">
             &middot;
@@ -164,7 +164,7 @@ const ResumeSheet = ({ compact = false }) => {
             rel="noopener noreferrer"
             className="text-blue-700 hover:underline font-medium"
           >
-            rickylambert87.github.io/MacOS-Portfolio
+            Interactive Portfolio
           </a>
         </div>
       </header>

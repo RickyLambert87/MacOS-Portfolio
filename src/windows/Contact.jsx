@@ -40,7 +40,7 @@ const Contact = () => {
           <div className="relative shrink-0">
             <img
               src={asset("/images/me.webp")}
-              alt="Ricky Lambert"
+              alt="Ricky"
               className="size-16 rounded-2xl object-cover ring-2 ring-white/20 shadow-lg"
             />
             <span
@@ -51,7 +51,7 @@ const Contact = () => {
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 flex-wrap">
               <h3 className="text-lg font-bold tracking-tight text-white">
-                Ricky Lambert
+                Ricky
               </h3>
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-400/15 border border-emerald-400/30 text-[11px] font-medium text-emerald-300">
                 Available

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CONTACT_EMAIL, GITHUB_HANDLE, GITHUB_URL } from "#constants";
+import { CONTACT_EMAIL, GITHUB_URL } from "#constants";
 import { asset } from "#lib/asset";
 import { ArrowUpRight, Check, Copy, Mail, MapPin, Send } from "lucide-react";
 import IOSAppSheet from "../IOSAppSheet";
@@ -33,7 +33,7 @@ const MobileContactApp = ({ onGoHome }) => {
           <div className="relative inline-block">
             <img
               src={asset("/images/me.webp")}
-              alt="Ricky Lambert"
+              alt="Ricky"
               className="size-20 mx-auto rounded-2xl object-cover ring-2 ring-white/25 shadow-lg"
             />
             <span
@@ -43,7 +43,7 @@ const MobileContactApp = ({ onGoHome }) => {
           </div>
 
           <div>
-            <h2 className="text-xl font-bold tracking-tight">Ricky Lambert</h2>
+            <h2 className="text-xl font-bold tracking-tight">Ricky</h2>
             <p className="text-xs text-slate-300 mt-0.5">
               Full-Stack Software Developer
             </p>
@@ -113,7 +113,7 @@ const MobileContactApp = ({ onGoHome }) => {
             <div className="min-w-0 flex-1">
               <p className="text-[11px] font-medium text-gray-500">GitHub</p>
               <p className="text-[15px] font-semibold text-gray-900 truncate">
-                {GITHUB_HANDLE}
+                View Repositories &amp; Code
               </p>
             </div>
             <ArrowUpRight className="size-4 text-gray-400 shrink-0" />

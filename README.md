@@ -21,7 +21,7 @@ An interactive developer portfolio built with React, Vite, Tailwind CSS, Zustand
 
 ### Built-In Portfolio Apps
 - **Portfolio, Games & Archive (Finder & iOS Files):** Browse 7 featured public apps (including **H-IDE**, **Relay**, **Gate 35**, **Parley**, **Jot**, **PATCHBAY**, and **Boutique Storefront**) with live previews and screenshots, a dedicated **Games** folder with 4 playable browser games (`Chess AI`, `Yahtzee.js`, `Snake.js`, `Av-a-Card-Go`), and an **Archive** of earlier GitHub builds.
-- **Curriculum Vitae:** Razor-sharp native interactive CV reader on both Mac and iPhone paired with one-tap printable A4 PDF download (`Ricky-Lambert-CV.pdf`).
+- **Curriculum Vitae:** Razor-sharp native interactive CV reader on both Mac and iPhone paired with one-tap printable A4 PDF download (`Ricky-CV.pdf`).
 - **Coding Journey Slideshow (Safari / Articles):** Interactive 16-slide chronological showcase covering every public build from 2023 to today, with clickable arrows, auto-play, keyboard/swipe controls, and a thumbnail filmstrip.
 - **Skills (Terminal):** Clean tech-stack overview styled as a desktop terminal and dark-mode iOS terminal.
 - **Photos (Gallery):** Responsive photo grid with full-screen lightbox viewing and next/previous navigation on mobile.
@@ -155,8 +155,8 @@ Runs ESLint across all JavaScript and JSX files.
 
 ## Author
 
-**Ricky Lambert** — Junior Full-Stack & Web3 Developer (United Kingdom)
+**Ricky** — Junior Full-Stack & Web3 Developer (United Kingdom)
 
-- Live Portfolio: [rickylambert87.github.io/MacOS-Portfolio](https://rickylambert87.github.io/MacOS-Portfolio/)
-- GitHub: [@RickyLambert87](https://github.com/RickyLambert87)
+- Live Portfolio: [Live Portfolio](https://rickylambert87.github.io/MacOS-Portfolio/)
+- GitHub: [GitHub Profile](https://github.com/RickyLambert87)
 - Email: [manlikelam7@gmail.com](mailto:manlikelam7@gmail.com)
