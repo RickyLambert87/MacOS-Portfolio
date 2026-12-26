@@ -6,10 +6,11 @@ import IOSAppSheet from "../IOSAppSheet";
 const aboutItems = locations.about?.children ?? [];
 const bioItem = aboutItems.find((item) => item.fileType === "txt");
 const aboutPhotos = aboutItems.filter((item) => item.fileType === "img");
+const projectCount = locations.work?.children?.length ?? 0;
 
 const QUICK_LINKS = [
-  { id: "files", label: "Explore Projects", sub: "3 featured builds", icon: FolderOpen, tint: "bg-blue-500" },
-  { id: "terminal", label: "Tech Stack & Skills", sub: "React, Next.js, Node, Web3", icon: Code2, tint: "bg-emerald-500" },
+  { id: "files", label: "Explore Projects", sub: `${projectCount} public builds & live demos`, icon: FolderOpen, tint: "bg-blue-500" },
+  { id: "terminal", label: "Tech Stack & Skills", sub: "React 19, Next.js 15, Postgres, AI & Web3", icon: Code2, tint: "bg-emerald-500" },
   { id: "resume", label: "View Resume", sub: "PDF preview & download", icon: FileText, tint: "bg-rose-500" },
   { id: "contact", label: "Get in Touch", sub: "Email & social links", icon: Mail, tint: "bg-indigo-500" },
 ];

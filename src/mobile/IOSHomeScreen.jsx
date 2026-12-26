@@ -1,5 +1,5 @@
 import { locations } from "#constants";
-import { ChevronRight, FileText, FolderOpen, User } from "lucide-react";
+import { FileText, FolderOpen, User } from "lucide-react";
 import IOSStatusBar from "./IOSStatusBar";
 import IOSDock from "./IOSDock";
 
@@ -21,7 +21,7 @@ const IOSHomeScreen = ({ onOpenApp, onOpenProject }) => {
     <div className="w-full h-full flex flex-col justify-between bg-gradient-to-b from-black/15 via-transparent to-black/30">
       <IOSStatusBar tone="light" />
 
-      <div className="flex-1 min-h-0 overflow-y-auto px-5 pt-2 pb-3 flex flex-col gap-5 max-w-[430px] w-full mx-auto">
+      <div className="flex-1 min-h-0 overflow-y-auto px-5 pt-2 pb-2 flex flex-col gap-4 max-w-[430px] w-full mx-auto">
         {/* Top 4x2 iOS Intro Glass Widget */}
         <section
           aria-label="Profile overview"
@@ -47,7 +47,7 @@ const IOSHomeScreen = ({ onOpenApp, onOpenProject }) => {
                 Hey, I&apos;m Ricky
               </h1>
               <p className="text-xs text-white/80 mt-0.5">
-                Full-Stack &amp; Web3 Developer
+                Full-Stack, AI &amp; Web3 Developer
               </p>
             </div>
           </div>
@@ -74,7 +74,7 @@ const IOSHomeScreen = ({ onOpenApp, onOpenProject }) => {
 
         {/* 4-column iOS App Grid */}
         <section aria-label="Portfolio apps">
-          <div className="grid grid-cols-4 gap-x-4 gap-y-4">
+          <div className="grid grid-cols-4 gap-x-4 gap-y-3.5">
             {HOME_APPS.map(({ id, label, icon, custom, framed }) => (
               <button
                 key={id}
@@ -83,7 +83,7 @@ const IOSHomeScreen = ({ onOpenApp, onOpenProject }) => {
                 className="flex flex-col items-center gap-1.5 group cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-400 rounded-2xl"
               >
                 <span
-                  className={`size-[60px] rounded-[15px] flex items-center justify-center transition-transform duration-150 active:scale-90 shadow-lg overflow-hidden ${
+                  className={`size-[58px] rounded-[15px] flex items-center justify-center transition-transform duration-150 active:scale-90 shadow-lg overflow-hidden ${
                     framed
                       ? "bg-white/15 backdrop-blur-xl border border-white/25 p-2"
                       : ""
@@ -116,14 +116,14 @@ const IOSHomeScreen = ({ onOpenApp, onOpenProject }) => {
           </div>
         </section>
 
-        {/* Pinned Featured Projects Widget */}
+        {/* Pinned Featured Projects 2x3 Glass Widget */}
         <section
           aria-label="Featured projects"
-          className="rounded-[24px] bg-white/10 backdrop-blur-2xl border border-white/16 p-3.5 shadow-xl text-white"
+          className="rounded-[24px] bg-white/12 backdrop-blur-2xl border border-white/18 p-3.5 shadow-xl text-white"
         >
-          <div className="flex items-center justify-between mb-2 px-1">
-            <h2 className="text-[11px] font-semibold uppercase tracking-wider text-white/65">
-              Featured Projects
+          <div className="flex items-center justify-between mb-2.5 px-1">
+            <h2 className="text-[11px] font-semibold uppercase tracking-wider text-white/70">
+              Featured Projects ({featuredProjects.length})
             </h2>
             <button
               type="button"
@@ -133,25 +133,30 @@ const IOSHomeScreen = ({ onOpenApp, onOpenProject }) => {
               See All
             </button>
           </div>
-          <ul className="divide-y divide-white/10">
+          <div className="grid grid-cols-2 gap-2">
             {featuredProjects.map((project) => (
-              <li key={project.id}>
-                <button
-                  type="button"
-                  onClick={() => onOpenProject(project)}
-                  className="w-full min-h-[44px] py-2 px-1 flex items-center gap-3 text-left active:bg-white/10 rounded-xl transition-colors cursor-pointer"
-                >
-                  <span className="size-8 rounded-lg bg-sky-500/20 border border-sky-400/25 flex items-center justify-center shrink-0">
-                    <FolderOpen className="size-4 text-sky-300" />
-                  </span>
-                  <span className="text-[13px] font-medium text-white/95 truncate flex-1">
+              <button
+                key={project.id}
+                type="button"
+                onClick={() => onOpenProject(project)}
+                className="min-h-[52px] px-2.5 py-2 rounded-2xl bg-white/10 hover:bg-white/16 active:scale-[0.97] border border-white/12 flex items-center gap-2 text-left transition-all cursor-pointer"
+              >
+                <span className="size-8 rounded-xl bg-sky-500/25 border border-sky-300/30 flex items-center justify-center shrink-0">
+                  <FolderOpen className="size-4 text-sky-200" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[12px] font-semibold text-white truncate leading-tight">
                     {project.name}
-                  </span>
-                  <ChevronRight className="size-4 text-white/45 shrink-0" />
-                </button>
-              </li>
+                  </p>
+                  {project.tagline && (
+                    <p className="text-[10px] text-white/70 truncate mt-0.5 leading-tight">
+                      {project.tagline}
+                    </p>
+                  )}
+                </div>
+              </button>
             ))}
-          </ul>
+          </div>
         </section>
       </div>
 

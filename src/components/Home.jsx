@@ -2,7 +2,6 @@ import { locations } from "#constants";
 import useLocationStore from "#store/location";
 import useWindowStore from "#store/window";
 import { useGSAP } from "@gsap/react";
-import clsx from "clsx";
 import { Draggable } from "gsap/Draggable";
 
 const projects = locations.work?.children ?? [];
@@ -27,7 +26,7 @@ const Home = () => {
         {projects.map((project) => (
           <li
             key={project.id}
-            className={clsx("group folder cursor-pointer", project.windowPosition)}
+            className="group folder cursor-pointer"
             onClick={() => handleOpenProjectFinder(project)}
           >
             <img src="/images/folder.png" alt={project.name} />
