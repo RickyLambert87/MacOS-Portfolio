@@ -6,13 +6,22 @@ import useWindowStore from "#store/window";
 import clsx from "clsx";
 import { ChevronLeft, Search } from "lucide-react";
 
-const PROJECT_IDS = new Set(locations.work.children.map((project) => project.id));
+const ROOT_LOCATIONS = Object.values(locations);
+
+const findParentLocation = (locationId) => {
+  for (const root of ROOT_LOCATIONS) {
+    if (root.children?.some((child) => child.id === locationId && child.kind === "folder")) {
+      return root;
+    }
+  }
+  return null;
+};
 
 const Finder = () => {
   const openWindow = useWindowStore((state) => state.openWindow);
   const { activeLocation, setActiveLocation } = useLocationStore();
 
-  const isInsideProject = PROJECT_IDS.has(activeLocation?.id);
+  const parentLocation = findParentLocation(activeLocation?.id);
 
   const openItem = (item) => {
     if (item.fileType === "pdf") return openWindow("resume");
@@ -49,15 +58,15 @@ const Finder = () => {
       <div className="window-header">
         <div className="flex items-center gap-3">
           <WindowControls target="finder" />
-          {isInsideProject && (
+          {parentLocation && (
             <button
               type="button"
               onMouseDown={(event) => event.stopPropagation()}
-              onClick={() => setActiveLocation(locations.work)}
+              onClick={() => setActiveLocation(parentLocation)}
               className="inline-flex items-center gap-0.5 text-xs font-medium text-gray-600 hover:text-gray-900 px-1.5 py-0.5 rounded hover:bg-gray-200/70 cursor-pointer transition-colors"
             >
               <ChevronLeft className="size-3.5" />
-              Work
+              {parentLocation.name}
             </button>
           )}
         </div>
@@ -66,9 +75,9 @@ const Finder = () => {
         </p>
         <Search className="icon" />
       </div>
-      <div className="bg-white flex h-full min-h-[440px]">
+      <div className="bg-white flex h-full min-h-[450px]">
         <div className="sidebar">
-          {renderList("Favourites", Object.values(locations))}
+          {renderList("Favourites", ROOT_LOCATIONS)}
           {renderList("My Projects", locations.work.children)}
         </div>
         <ul className="content">

@@ -28,7 +28,6 @@ export default defineConfig(({ mode }) => {
           manualChunks: {
             'react-vendor': ['react', 'react-dom'],
             'gsap-vendor': ['gsap', '@gsap/react'],
-            'pdf-vendor': ['react-pdf', 'pdfjs-dist'],
           },
         },
       },

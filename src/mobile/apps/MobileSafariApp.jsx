@@ -79,7 +79,7 @@ const MobileSafariApp = ({ onGoHome }) => {
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="ricky-dev.co.uk — search articles"
+              placeholder="Search articles & builds…"
               aria-label="Search articles"
               className="flex-1 text-sm text-gray-900 placeholder:text-gray-400 outline-none bg-transparent"
             />

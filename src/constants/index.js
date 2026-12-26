@@ -7,6 +7,11 @@ const navLinks = [
     type: "finder",
   },
   {
+    id: 2,
+    name: "Games",
+    type: "games",
+  },
+  {
     id: 3,
     name: "Contact",
     type: "contact",
@@ -42,6 +47,12 @@ const dockApps = [
     id: "finder",
     name: "Portfolio",
     icon: "finder.png",
+    canOpen: true,
+  },
+  {
+    id: "games",
+    name: "Games",
+    icon: "games-app.svg",
     canOpen: true,
   },
   {
@@ -91,7 +102,7 @@ const blogPosts = [
     title:
       "I had to build this as it was my Grandmother's favourite game Yahtzee, made in HTML, CSS & JavaScript",
     image: "/images/yahtzee.webp",
-    link: "https://github.com/TechsAvey2024/Yahtzee-js?tab=readme-ov-file",
+    link: "https://techsavey2024.github.io/Yahtzee-js/",
   },
   {
     id: 3,
@@ -130,34 +141,20 @@ const techStack = [
   },
 ];
 
+const CONTACT_EMAIL = "manlikelam7@gmail.com";
+const GITHUB_URL = "https://github.com/RickyLambert87";
+const GITHUB_HANDLE = "@RickyLambert87";
+const PORTFOLIO_URL = "https://rickylambert87.github.io/MacOS-Portfolio/";
+
 const socials = [
   {
     id: 1,
     text: "GitHub",
+    handle: "github.com/RickyLambert87",
+    description: "Public repositories, source code & live previews",
     icon: "/icons/github.svg",
-    bg: "#f4656b",
-    link: "https://github.com/RickyLambert87",
-  },
-  {
-    id: 2,
-    text: "Platform",
-    icon: "/icons/atom.svg",
-    bg: "#4bcb63",
-    link: "https://ricky-dev.co.uk/",
-  },
-  {
-    id: 3,
-    text: "Twitter/X",
-    icon: "/icons/twitter.svg",
-    bg: "#ff866b",
-    link: "https://x.com/autisticrick87",
-  },
-  {
-    id: 4,
-    text: "LinkedIn",
-    icon: "/icons/linkedin.svg",
-    bg: "#05b6f6",
-    link: "https://www.linkedin.com/in/ricky-lambert",
+    bg: "#18181b",
+    link: GITHUB_URL,
   },
 ];
 
@@ -217,8 +214,6 @@ const gallery = [
   },
 ];
 
-const CONTACT_EMAIL = "Ricky-dev@outlook.com";
-
 const resolvedNavIcons = resolveAssetTree(navIcons);
 const resolvedBlogPosts = resolveAssetTree(blogPosts);
 const resolvedSocials = resolveAssetTree(socials);
@@ -235,6 +230,9 @@ export {
   resolvedPhotosLinks as photosLinks,
   resolvedGallery as gallery,
   CONTACT_EMAIL,
+  GITHUB_URL,
+  GITHUB_HANDLE,
+  PORTFOLIO_URL,
 };
 
 const WORK_LOCATION = {
@@ -476,7 +474,7 @@ const WORK_LOCATION = {
     {
       id: 105,
       name: "PATCHBAY",
-      tagline: "AI Vibe-Coding Web Studio",
+      tagline: "AI Web-App Builder Studio",
       icon: "/images/folder.png",
       kind: "folder",
       children: [
@@ -580,6 +578,172 @@ const WORK_LOCATION = {
   ],
 };
 
+const GAMES_LOCATION = {
+  id: 5,
+  type: "games",
+  name: "Games",
+  icon: "/icons/gamepad.svg",
+  kind: "folder",
+  children: [
+    {
+      id: 201,
+      name: "Chess AI",
+      tagline: "Playable Minimax Chess Engine",
+      icon: "/images/games-app.svg",
+      kind: "folder",
+      children: [
+        {
+          id: 1,
+          name: "Play Chess AI",
+          icon: "/images/safari.png",
+          kind: "file",
+          fileType: "url",
+          href: "https://techsavey2024.github.io/Chess.js/",
+        },
+        {
+          id: 2,
+          name: "GitHub Repo",
+          icon: "/images/github-app.svg",
+          kind: "file",
+          fileType: "url",
+          href: "https://github.com/TechsAvey2024/Chess.js",
+        },
+        {
+          id: 3,
+          name: "About Chess.txt",
+          icon: "/images/txt.png",
+          kind: "file",
+          fileType: "txt",
+          subtitle: "JavaScript Chess AI with Minimax & Alpha-Beta Pruning",
+          description: [
+            "A browser-playable Chess AI built in JavaScript using chess.js for game rules and chessboard.js for the interactive board UI.",
+            "Implements the Minimax search algorithm optimised with Alpha-Beta pruning and piece-square evaluation tables to calculate smart responses and track live board advantage.",
+          ],
+        },
+      ],
+    },
+    {
+      id: 202,
+      name: "Yahtzee.js",
+      tagline: "Classic 13-Round Dice Game",
+      icon: "/images/games-app.svg",
+      kind: "folder",
+      children: [
+        {
+          id: 1,
+          name: "Play Yahtzee",
+          icon: "/images/safari.png",
+          kind: "file",
+          fileType: "url",
+          href: "https://techsavey2024.github.io/Yahtzee-js/",
+        },
+        {
+          id: 2,
+          name: "GitHub Repo",
+          icon: "/images/github-app.svg",
+          kind: "file",
+          fileType: "url",
+          href: "https://github.com/TechsAvey2024/Yahtzee-js",
+        },
+        {
+          id: 3,
+          name: "About Yahtzee.txt",
+          icon: "/images/txt.png",
+          kind: "file",
+          fileType: "txt",
+          subtitle: "Built for My Grandmother — HTML, CSS & JavaScript",
+          image: "/images/yahtzee.webp",
+          description: [
+            "Built as a tribute to my Grandmother's favourite dice game — my first real interactive JavaScript game project.",
+            "Features full 13-round Yahtzee scoring rules, hold/re-roll mechanics across three rolls per turn, and automatic category score calculation straight in the browser.",
+          ],
+        },
+        {
+          id: 4,
+          name: "Yahtzee Preview.webp",
+          icon: "/images/yahtzee.webp",
+          kind: "file",
+          fileType: "img",
+          imageUrl: "/images/yahtzee.webp",
+        },
+      ],
+    },
+    {
+      id: 203,
+      name: "Snake.js",
+      tagline: "Retro Arcade Browser Snake",
+      icon: "/images/games-app.svg",
+      kind: "folder",
+      children: [
+        {
+          id: 1,
+          name: "Play Snake",
+          icon: "/images/safari.png",
+          kind: "file",
+          fileType: "url",
+          href: "https://techsavey2024.github.io/Snake-js/",
+        },
+        {
+          id: 2,
+          name: "GitHub Repo",
+          icon: "/images/github-app.svg",
+          kind: "file",
+          fileType: "url",
+          href: "https://github.com/TechsAvey2024/Snake-js",
+        },
+        {
+          id: 3,
+          name: "About Snake.txt",
+          icon: "/images/txt.png",
+          kind: "file",
+          fileType: "txt",
+          subtitle: "Classic Arcade Snake in Vanilla JavaScript",
+          description: [
+            "A snappy, browser-playable remake of classic Snake built in vanilla JavaScript, HTML, and CSS.",
+            "Practised game-loop timing, keyboard controls, collision detection, and score tracking with zero external frameworks.",
+          ],
+        },
+      ],
+    },
+    {
+      id: 204,
+      name: "Av-a-Card-Go",
+      tagline: "Memory Game of Pairs",
+      icon: "/images/games-app.svg",
+      kind: "folder",
+      children: [
+        {
+          id: 1,
+          name: "Play Pairs",
+          icon: "/images/safari.png",
+          kind: "file",
+          fileType: "url",
+          href: "https://techsavey2024.github.io/Av-a-card-go/",
+        },
+        {
+          id: 2,
+          name: "GitHub Repo",
+          icon: "/images/github-app.svg",
+          kind: "file",
+          fileType: "url",
+          href: "https://github.com/TechsAvey2024/Av-a-card-go",
+        },
+        {
+          id: 3,
+          name: "About Pairs.txt",
+          icon: "/images/txt.png",
+          kind: "file",
+          fileType: "txt",
+          subtitle: "Pairs.js — Interactive Card-Matching Game",
+          description: [
+            "A browser card-matching game built in vanilla JavaScript to practise DOM state management, card shuffling, match tracking, and crisp flip interactions.",
+          ],
+        },
+      ],
+    },
+  ],
+};
+
 const ABOUT_LOCATION = {
   id: 2,
   type: "about",
@@ -650,31 +814,227 @@ const RESUME_LOCATION = {
 const TRASH_LOCATION = {
   id: 4,
   type: "trash",
-  name: "Trash",
+  name: "Archive",
   icon: "/icons/trash.svg",
   kind: "folder",
   children: [
     {
-      id: 1,
-      name: "trash1.png",
-      icon: "/images/trash-1.webp",
-      kind: "file",
-      fileType: "img",
-      imageUrl: "/images/trash-1.webp",
+      id: 301,
+      name: "Portfolio 2025 (3D)",
+      tagline: "Earlier Next.js 14 3D Portfolio",
+      icon: "/images/folder.png",
+      kind: "folder",
+      children: [
+        {
+          id: 1,
+          name: "GitHub Repo",
+          icon: "/images/github-app.svg",
+          kind: "file",
+          fileType: "url",
+          href: "https://github.com/RickyLambert87/Portfolio2025",
+        },
+        {
+          id: 2,
+          name: "Archive Note.txt",
+          icon: "/images/txt.png",
+          kind: "file",
+          fileType: "txt",
+          subtitle: "2025 Interactive 3D Portfolio Iteration",
+          description: [
+            "An earlier portfolio built with Next.js 14 and React 18 experimenting with interactive 3D models, smooth page transitions, and modern animations.",
+            "Archived here as part of my build history — superseded by this macOS & iOS dual-shell portfolio.",
+          ],
+        },
+      ],
     },
     {
-      id: 2,
-      name: "trash2.png",
-      icon: "/images/trash-2.webp",
-      kind: "file",
-      fileType: "img",
-      imageUrl: "/images/trash-2.webp",
+      id: 302,
+      name: "Infinite Horizons",
+      tagline: "Node.js, Express & EJS Blog App",
+      icon: "/images/folder.png",
+      kind: "folder",
+      children: [
+        {
+          id: 1,
+          name: "Live Preview",
+          icon: "/images/safari.png",
+          kind: "file",
+          fileType: "url",
+          href: "https://techsavey2024.github.io/infinite-horizons/",
+        },
+        {
+          id: 2,
+          name: "GitHub Repo",
+          icon: "/images/github-app.svg",
+          kind: "file",
+          fileType: "url",
+          href: "https://github.com/TechsAvey2024/infinite-horizons",
+        },
+        {
+          id: 3,
+          name: "Archive Note.txt",
+          icon: "/images/txt.png",
+          kind: "file",
+          fileType: "txt",
+          subtitle: "Server-Rendered CRUD Blog Application",
+          image: "/images/blog1.png",
+          description: [
+            "A full CRUD blog application built to master Express.js routing, server-side EJS templating, and RESTful create/edit/delete flows.",
+          ],
+        },
+      ],
+    },
+    {
+      id: 303,
+      name: "Living Life On The Veg",
+      tagline: "First HTML & CSS Debut Site",
+      icon: "/images/folder.png",
+      kind: "folder",
+      children: [
+        {
+          id: 1,
+          name: "Live Preview",
+          icon: "/images/safari.png",
+          kind: "file",
+          fileType: "url",
+          href: "https://techsavey2024.github.io/Living-Life-On-The-Veg/",
+        },
+        {
+          id: 2,
+          name: "GitHub Repo",
+          icon: "/images/github-app.svg",
+          kind: "file",
+          fileType: "url",
+          href: "https://github.com/TechsAvey2024/Living-Life-On-The-Veg",
+        },
+        {
+          id: 3,
+          name: "Archive Note.txt",
+          icon: "/images/txt.png",
+          kind: "file",
+          fileType: "txt",
+          subtitle: "My First-Ever Web Development Project",
+          image: "/images/veg.webp",
+          description: [
+            "My debut HTML and CSS site focused on growing fresh herbs and vegetables on a budget — kept in Archive to show where the coding journey began.",
+          ],
+        },
+      ],
+    },
+    {
+      id: 304,
+      name: "Love Running",
+      tagline: "Responsive HTML & CSS Club Site",
+      icon: "/images/folder.png",
+      kind: "folder",
+      children: [
+        {
+          id: 1,
+          name: "Live Preview",
+          icon: "/images/safari.png",
+          kind: "file",
+          fileType: "url",
+          href: "https://rickylambert87.github.io/Love-Running/",
+        },
+        {
+          id: 2,
+          name: "GitHub Repo",
+          icon: "/images/github-app.svg",
+          kind: "file",
+          fileType: "url",
+          href: "https://github.com/RickyLambert87/Love-Running",
+        },
+        {
+          id: 3,
+          name: "Archive Note.txt",
+          icon: "/images/txt.png",
+          kind: "file",
+          fileType: "txt",
+          subtitle: "Responsive Front-End Practice Build",
+          description: [
+            "An early responsive HTML & CSS website for a community running club, built while practising semantic markup, responsive grids, and mobile breakpoints.",
+          ],
+        },
+      ],
+    },
+    {
+      id: 305,
+      name: "Safe Hands Security",
+      tagline: "Business Website Prototype",
+      icon: "/images/folder.png",
+      kind: "folder",
+      children: [
+        {
+          id: 1,
+          name: "Live Preview",
+          icon: "/images/safari.png",
+          kind: "file",
+          fileType: "url",
+          href: "https://techsavey2024.github.io/SafeHands-Ltd/",
+        },
+        {
+          id: 2,
+          name: "GitHub Repo",
+          icon: "/images/github-app.svg",
+          kind: "file",
+          fileType: "url",
+          href: "https://github.com/TechsAvey2024/SafeHands-Ltd",
+        },
+        {
+          id: 3,
+          name: "Archive Note.txt",
+          icon: "/images/txt.png",
+          kind: "file",
+          fileType: "txt",
+          subtitle: "Safe Hands Security & Supplies",
+          description: [
+            "An early commercial landing-page build exploring clean layout structure, service sections, and custom CSS styling.",
+          ],
+        },
+      ],
+    },
+    {
+      id: 306,
+      name: "Portfolio 2024",
+      tagline: "Early 2024 Portfolio Build",
+      icon: "/images/folder.png",
+      kind: "folder",
+      children: [
+        {
+          id: 1,
+          name: "Live Preview",
+          icon: "/images/safari.png",
+          kind: "file",
+          fileType: "url",
+          href: "https://techsavey2024.github.io/Ricky-Portfolio-2024/",
+        },
+        {
+          id: 2,
+          name: "GitHub Repo",
+          icon: "/images/github-app.svg",
+          kind: "file",
+          fileType: "url",
+          href: "https://github.com/TechsAvey2024/Ricky-Portfolio-2024",
+        },
+        {
+          id: 3,
+          name: "Archive Note.txt",
+          icon: "/images/txt.png",
+          kind: "file",
+          fileType: "txt",
+          subtitle: "First Generation Developer Portfolio (2024)",
+          description: [
+            "My 2024 JavaScript portfolio — preserved in Archive as a milestone showing how far my design and engineering craft have progressed.",
+          ],
+        },
+      ],
     },
   ],
 };
 
 export const locations = resolveAssetTree({
   work: WORK_LOCATION,
+  games: GAMES_LOCATION,
   about: ABOUT_LOCATION,
   resume: RESUME_LOCATION,
   trash: TRASH_LOCATION,

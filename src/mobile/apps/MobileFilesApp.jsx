@@ -18,9 +18,9 @@ const getItemSubtitle = (item) => {
     return `Folder · ${count} ${count === 1 ? "item" : "items"}`;
   }
   if (item.fileType === "url") {
-    return item.href?.includes("github.com")
-      ? "View source on GitHub"
-      : "Open live interactive demo";
+    if (item.href?.includes("github.com")) return "View source on GitHub";
+    if (item.name?.toLowerCase().startsWith("play ")) return "Play live in browser";
+    return "Open live interactive demo";
   }
   if (item.fileType === "img") return "Screenshot preview";
   if (item.fileType === "pdf") return "PDF document";
@@ -31,7 +31,10 @@ const buildInitialStack = (initialFolder) => {
   if (!initialFolder) return [locations.work];
   const isRoot = ROOT_LOCATIONS.some((loc) => loc.id === initialFolder.id);
   if (isRoot) return [initialFolder];
-  return [locations.work, initialFolder];
+  const parent = ROOT_LOCATIONS.find((loc) =>
+    loc.children?.some((child) => child.id === initialFolder.id)
+  );
+  return [parent || locations.work, initialFolder];
 };
 
 const MobileFilesApp = ({ initialFolder, onGoHome, onOpenResume }) => {

@@ -2,7 +2,7 @@
 
 An interactive developer portfolio built with React, Vite, Tailwind CSS, Zustand, and GSAP. On desktop and tablet screens (`≥ 768px`), it runs as a draggable **macOS desktop environment**; on phones (`< 768px`), it switches seamlessly into a dedicated **iPhone (iOS) home screen and full-screen app layout** — both powered by a single shared data and state layer.
 
-**Live site:** [ricky-dev.co.uk](https://ricky-dev.co.uk/)  
+**Live preview:** [rickylambert87.github.io/MacOS-Portfolio](https://rickylambert87.github.io/MacOS-Portfolio/)  
 **Repository:** [github.com/RickyLambert87/MacOS-Portfolio](https://github.com/RickyLambert87/MacOS-Portfolio)
 
 ![React 19](https://img.shields.io/badge/React-19.2-149eca?style=flat-square&logo=react&logoColor=white)
@@ -20,12 +20,12 @@ An interactive developer portfolio built with React, Vite, Tailwind CSS, Zustand
 - **iPhone iOS Shell (`< 768px`):** Automatically switches via `useSyncExternalStore` (`useIsMobile`) into an iOS status bar + Dynamic Island pill, frosted-glass profile widget, 4-column squircle app grid, featured projects widget, 4-app glass Dock, and 7 full-screen touch-friendly iOS apps over a custom SVG iOS silk-wave wallpaper.
 
 ### Built-In Portfolio Apps
-- **Portfolio / Files (Finder & iOS Files):** Browse featured projects, about-me notes, resume, and archive folders with inline document and image previews.
-- **Resume Viewer (`react-pdf`):** Multi-page vector PDF preview with selectable text, active clickable links, responsive width scaling on mobile, a locally bundled `pdfjs-dist` worker, and one-tap PDF download.
+- **Portfolio, Games & Archive (Finder & iOS Files):** Browse 6 featured public apps with live previews and screenshots, a dedicated **Games** folder with 4 playable browser games (`Chess AI`, `Yahtzee.js`, `Snake.js`, `Av-a-Card-Go`), and an **Archive** of earlier GitHub builds.
+- **Curriculum Vitae:** Razor-sharp native interactive CV reader on both Mac and iPhone paired with one-tap printable A4 PDF download (`Ricky-Lambert-CV.pdf`).
 - **Articles (Safari):** Showcases development journey posts with live search filtering.
 - **Skills (Terminal):** Clean tech-stack overview styled as a desktop terminal and dark-mode iOS terminal.
 - **Photos (Gallery):** Responsive photo grid with full-screen lightbox viewing and next/previous navigation on mobile.
-- **Contact:** Direct `mailto:` link, one-click email copy with confirmation state, and social profile links (GitHub, Website, X, LinkedIn).
+- **Contact:** Executive Apple-style contact sheet with `manlikelam7@gmail.com` (direct `mailto:` + copy-to-clipboard), GitHub profile link, and an interactive quick-message Mail composer.
 
 ### Performance & Accessibility Engineering
 - **On-Demand Lazy Loading:** All 8 desktop windows, the entire mobile `MobileShell`, and the `react-pdf` viewer are loaded lazily via `React.lazy()` and `<Suspense>` so visitors only download heavy features when opened.
@@ -157,7 +157,6 @@ Runs ESLint across all JavaScript and JSX files.
 
 **Ricky Lambert** — Junior Full-Stack & Web3 Developer (United Kingdom)
 
-- Website: [ricky-dev.co.uk](https://ricky-dev.co.uk/)
+- Live Portfolio: [rickylambert87.github.io/MacOS-Portfolio](https://rickylambert87.github.io/MacOS-Portfolio/)
 - GitHub: [@RickyLambert87](https://github.com/RickyLambert87)
-- LinkedIn: [linkedin.com/in/ricky-lambert](https://www.linkedin.com/in/ricky-lambert)
-- Email: [Ricky-dev@outlook.com](mailto:Ricky-dev@outlook.com)
+- Email: [manlikelam7@gmail.com](mailto:manlikelam7@gmail.com)

@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL } from "#constants";
+import { CONTACT_EMAIL, GITHUB_URL, PORTFOLIO_URL } from "#constants";
 import { ArrowUpRight } from "lucide-react";
 
 const SKILL_ROWS = [
@@ -151,18 +151,7 @@ const ResumeSheet = ({ compact = false }) => {
             &middot;
           </span>
           <a
-            href="https://ricky-dev.co.uk/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-blue-700 hover:underline font-medium"
-          >
-            ricky-dev.co.uk
-          </a>
-          <span className="text-gray-300" aria-hidden="true">
-            &middot;
-          </span>
-          <a
-            href="https://github.com/RickyLambert87"
+            href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="text-blue-700 hover:underline font-medium"
@@ -173,12 +162,12 @@ const ResumeSheet = ({ compact = false }) => {
             &middot;
           </span>
           <a
-            href="https://www.linkedin.com/in/ricky-lambert"
+            href={PORTFOLIO_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="text-blue-700 hover:underline font-medium"
           >
-            linkedin.com/in/ricky-lambert
+            rickylambert87.github.io/MacOS-Portfolio
           </a>
         </div>
       </header>

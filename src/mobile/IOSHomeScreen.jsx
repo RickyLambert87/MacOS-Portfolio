@@ -6,11 +6,11 @@ import IOSDock from "./IOSDock";
 
 const HOME_APPS = [
   { id: "files", label: "Portfolio", icon: asset("/images/finder.png") },
+  { id: "games", label: "Games", icon: asset("/images/games-app.svg") },
   { id: "about", label: "About Me", custom: "about" },
   { id: "terminal", label: "Skills", icon: asset("/images/terminal.png") },
   { id: "safari", label: "Articles", icon: asset("/images/safari.png") },
   { id: "photos", label: "Photos", icon: asset("/images/photos.png") },
-  { id: "resume", label: "Resume", custom: "resume" },
   { id: "contact", label: "Contact", icon: asset("/images/contact.png") },
   { id: "archive", label: "Archive", icon: asset("/images/trash.webp"), framed: true },
 ];

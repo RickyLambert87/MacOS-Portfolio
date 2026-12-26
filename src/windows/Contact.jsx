@@ -1,12 +1,16 @@
 import { useState } from "react";
 import { WindowControls } from "#components";
-import { CONTACT_EMAIL, socials } from "#constants";
+import { CONTACT_EMAIL, GITHUB_HANDLE, GITHUB_URL } from "#constants";
 import { asset } from "#lib/asset";
 import WindowWrapper from "#hoc/WindowWrapper";
-import { Check, Copy, Mail } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Mail, MapPin, Send } from "lucide-react";
+
+const TOPICS = ["Job Opportunity", "Project Collaboration", "Say Hello"];
 
 const Contact = () => {
   const [copied, setCopied] = useState(false);
+  const [topic, setTopic] = useState(TOPICS[0]);
+  const [message, setMessage] = useState("");
 
   const handleCopyEmail = async () => {
     try {
@@ -18,70 +22,178 @@ const Contact = () => {
     }
   };
 
+  const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+    `${topic} — Portfolio Enquiry`
+  )}${message.trim() ? `&body=${encodeURIComponent(message.trim())}` : ""}`;
+
   return (
     <>
       <div className="window-header">
         <WindowControls target="contact" />
-        <h2>Contact Me</h2>
+        <h2>Contact</h2>
+        <span className="w-12" aria-hidden="true" />
       </div>
-      <div className="p-5 space-y-5">
-        <div className="flex items-center gap-4">
-          <img
-            src={asset("/images/me.webp")}
-            alt="Ricky"
-            className="size-20 rounded-full object-cover"
-          />
-          <div>
-            <h3>Let&apos;s Connect</h3>
-            <p className="text-sm text-gray-600 mt-1">
-              Got an idea? A bug to squash? Or just want to talk tech? I&apos;m
-              in.
+
+      <div className="bg-[#f8fafc] max-h-[76vh] overflow-y-auto">
+        {/* Executive Profile Header */}
+        <div className="bg-gradient-to-br from-[#0f172a] via-[#131d35] to-[#111827] px-6 py-5 text-white flex items-center gap-4">
+          <div className="relative shrink-0">
+            <img
+              src={asset("/images/me.webp")}
+              alt="Ricky Lambert"
+              className="size-16 rounded-2xl object-cover ring-2 ring-white/20 shadow-lg"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute -bottom-1 -right-1 size-3.5 rounded-full bg-emerald-400 ring-2 ring-[#0f172a]"
+            />
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-2 flex-wrap">
+              <h3 className="text-lg font-bold tracking-tight text-white">
+                Ricky Lambert
+              </h3>
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-400/15 border border-emerald-400/30 text-[11px] font-medium text-emerald-300">
+                Available
+              </span>
+            </div>
+            <p className="text-xs text-slate-300 mt-0.5">
+              Full-Stack Software Developer &middot; React, Next.js &amp; Web3
+            </p>
+            <p className="inline-flex items-center gap-1 text-[11px] text-slate-400 mt-1">
+              <MapPin className="size-3" />
+              United Kingdom
             </p>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <a
-            href={`mailto:${CONTACT_EMAIL}`}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-sm font-medium text-gray-800 transition-colors"
-          >
-            <Mail className="size-4" />
-            {CONTACT_EMAIL}
-          </a>
-          <button
-            type="button"
-            onClick={handleCopyEmail}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-200 hover:bg-gray-100 text-xs font-medium text-gray-700 cursor-pointer transition-colors"
-          >
-            {copied ? (
-              <>
-                <Check className="size-3.5 text-emerald-600" />
-                Copied!
-              </>
-            ) : (
-              <>
-                <Copy className="size-3.5" />
-                Copy email
-              </>
-            )}
-          </button>
-        </div>
+        <div className="p-5 space-y-4">
+          {/* Primary Channels: Email + GitHub */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {/* Direct Email Card */}
+            <div className="rounded-xl bg-white border border-gray-200/90 p-4 shadow-xs flex flex-col justify-between gap-3">
+              <div className="space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="size-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+                    <Mail className="size-4" />
+                  </span>
+                  <span className="text-[11px] font-medium text-gray-400 uppercase tracking-wider">
+                    Direct Email
+                  </span>
+                </div>
+                <p className="text-sm font-semibold text-gray-900 pt-1 break-all">
+                  {CONTACT_EMAIL}
+                </p>
+                <p className="text-xs text-gray-500">
+                  Best way to reach me for roles or projects.
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#007AFF] hover:bg-[#006be0] text-white text-xs font-semibold transition-colors"
+                >
+                  <Mail className="size-3.5" />
+                  Email Me
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-lg border border-gray-200 bg-gray-50 hover:bg-gray-100 text-xs font-semibold text-gray-700 cursor-pointer transition-colors"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="size-3.5 text-emerald-600" />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="size-3.5" />
+                      Copy
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
 
-        <ul>
-          {socials.map(({ id, bg, link, icon, text }) => (
-            <li key={id} style={{ backgroundColor: bg }}>
+            {/* GitHub Card */}
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group rounded-xl bg-[#18181b] hover:bg-[#222227] border border-white/10 p-4 shadow-xs text-white flex flex-col justify-between gap-3 transition-colors"
+            >
+              <div className="space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="size-8 rounded-lg bg-white/10 flex items-center justify-center">
+                    <img
+                      src={asset("/icons/github.svg")}
+                      alt=""
+                      className="size-4"
+                    />
+                  </span>
+                  <ArrowUpRight className="size-4 text-zinc-400 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                </div>
+                <p className="text-sm font-semibold text-white pt-1">
+                  {GITHUB_HANDLE}
+                </p>
+                <p className="text-xs text-zinc-400">
+                  Source code, 6 public apps &amp; 4 playable games.
+                </p>
+              </div>
+              <span className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 group-hover:bg-white/16 text-xs font-semibold text-white transition-colors">
+                View GitHub Profile
+              </span>
+            </a>
+          </div>
+
+          {/* Quick Mail Composer */}
+          <div className="rounded-xl bg-white border border-gray-200/90 p-4 shadow-xs space-y-3">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <p className="text-xs font-semibold text-gray-900">
+                Quick Message
+              </p>
+              <div className="flex items-center gap-1.5 flex-wrap">
+                {TOPICS.map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    onClick={() => setTopic(item)}
+                    className={`px-2.5 py-1 rounded-full text-[11px] font-medium cursor-pointer transition-colors ${
+                      topic === item
+                        ? "bg-gray-900 text-white"
+                        : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                    }`}
+                  >
+                    {item}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <textarea
+              rows={2}
+              value={message}
+              onChange={(event) => setMessage(event.target.value)}
+              placeholder="Write a quick note and launch it straight in your mail app…"
+              aria-label="Message note"
+              className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-xs text-gray-800 placeholder:text-gray-400 outline-none focus:border-blue-500 focus:bg-white resize-none transition-colors"
+            />
+
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-[11px] text-gray-400">
+                Opens in your default Mail app pre-addressed to {CONTACT_EMAIL}
+              </p>
               <a
-                href={link}
-                target="_blank"
-                rel="noopener noreferrer"
-                title={text}
+                href={mailtoHref}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gray-900 hover:bg-gray-800 text-white text-xs font-semibold shrink-0 transition-colors"
               >
-                <img src={icon} alt={text} className="size-5" />
-                <p>{text}</p>
+                <Send className="size-3.5" />
+                Open in Mail
               </a>
-            </li>
-          ))}
-        </ul>
+            </div>
+          </div>
+        </div>
       </div>
     </>
   );

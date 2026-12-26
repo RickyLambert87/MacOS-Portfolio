@@ -46,10 +46,10 @@ body {
   }
 
   nav.macos-menubar {
-    @apply flex justify-between items-center bg-white/50 backdrop-blur-3xl p-2 px-5 select-none;
+    @apply flex justify-between items-center bg-black/40 backdrop-blur-2xl border-b border-white/10 py-1.5 px-5 select-none text-white/95 shadow-xs;
 
     div {
-      @apply flex items-center max-sm:w-full max-sm:justify-center gap-5;
+      @apply flex items-center max-sm:w-full max-sm:justify-center gap-4;
 
       &:last-child {
         @apply max-sm:hidden;
@@ -57,15 +57,11 @@ body {
     }
 
     ul {
-      @apply flex items-center gap-5 max-sm:hidden;
-
-      p {
-        @apply text-sm cursor-pointer hover:underline transition-all;
-      }
+      @apply flex items-center gap-3 max-sm:hidden;
     }
 
     time {
-      @apply text-sm font-medium text-black;
+      @apply text-[13px] font-medium text-white/90 tabular-nums;
     }
   }
 }
@@ -88,21 +84,21 @@ body {
   }
 
   #dock {
-    @apply absolute bottom-5 left-1/2 -translate-x-1/2 z-50 select-none max-sm:hidden;
+    @apply absolute bottom-4 left-1/2 -translate-x-1/2 z-50 select-none max-sm:hidden;
 
     .dock-container {
-      @apply bg-white/20 backdrop-blur-md justify-between rounded-2xl p-1.5 flex items-end gap-1.5;
+      @apply bg-white/14 backdrop-blur-2xl border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.45)] justify-between rounded-2xl px-2.5 py-1.5 flex items-end gap-1.5;
     }
 
     .tooltip {
-      @apply !py-1 !px-3 !w-fit !text-center !text-xs !rounded-md !bg-blue-200 !text-blue-900 !shadow-2xl;
+      @apply !py-1 !px-2.5 !w-fit !text-center !text-xs !font-medium !rounded-lg !bg-gray-900/90 !text-white !border !border-white/15 !shadow-xl;
     }
 
     .dock-icon {
-      @apply size-14 3xl:size-20 cursor-pointer;
+      @apply size-13 3xl:size-18 cursor-pointer;
 
       img {
-        @apply object-cover object-center;
+        @apply size-full object-contain object-center drop-shadow-md;
       }
     }
   }
@@ -111,15 +107,25 @@ body {
     @apply flex gap-2;
 
     .close {
-      @apply size-3.5 rounded-full bg-[#ff6157] cursor-pointer hover:brightness-95 focus-visible:outline-2 focus-visible:outline-blue-500;
+      @apply relative size-3.5 rounded-full bg-[#ff5f57] border border-black/10 cursor-pointer flex items-center justify-center hover:brightness-95 focus-visible:outline-2 focus-visible:outline-blue-500;
     }
 
     .minimize {
-      @apply size-3.5 rounded-full bg-[#ffc030] cursor-pointer hover:brightness-95 focus-visible:outline-2 focus-visible:outline-blue-500;
+      @apply relative size-3.5 rounded-full bg-[#febc2e] border border-black/10 cursor-pointer flex items-center justify-center hover:brightness-95 focus-visible:outline-2 focus-visible:outline-blue-500;
     }
 
     .maximize {
-      @apply size-3.5 rounded-full bg-[#2acb42] opacity-75 cursor-default;
+      @apply relative size-3.5 rounded-full bg-[#28c840] border border-black/10 opacity-75 cursor-default;
+    }
+
+    &:hover .close::after {
+      content: "×";
+      @apply text-[10px] leading-none font-bold text-black/65 -mt-px;
+    }
+
+    &:hover .minimize::after {
+      content: "−";
+      @apply text-[10px] leading-none font-bold text-black/65 -mt-px;
     }
   }
 
@@ -218,30 +224,10 @@ body {
   }
 
   #contact {
-    @apply max-w-2xl w-[calc(100vw-2rem)] md:w-auto absolute top-32 left-1/4 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+    @apply w-[560px] max-w-[calc(100vw-2rem)] absolute top-20 left-1/2 -translate-x-1/2 bg-white shadow-2xl drop-shadow-2xl ring-1 ring-black/10 rounded-xl overflow-hidden;
 
     h2 {
-      @apply font-bold text-sm text-center w-full;
-    }
-
-    h3 {
-      @apply text-xl font-semibold;
-    }
-
-    ul {
-      @apply grid grid-cols-2 sm:grid-cols-4 gap-3;
-
-      li {
-        @apply rounded-lg p-3 hover:-translate-y-0.5 hover:scale-[1.03] origin-center transition-all duration-300;
-
-        a {
-          @apply flex flex-col gap-4;
-        }
-
-        p {
-          @apply font-semibold text-sm text-white;
-        }
-      }
+      @apply font-semibold text-sm text-gray-800 text-center flex-1;
     }
   }
 

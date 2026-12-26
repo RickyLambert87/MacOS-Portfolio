@@ -7,6 +7,9 @@ import { gsap } from "gsap";
 import useWindowStore from "#store/window";
 import useLocationStore from "#store/location";
 
+const GAME_IDS = new Set(locations.games.children.map((g) => g.id));
+const TRASH_IDS = new Set(locations.trash.children.map((t) => t.id));
+
 const Dock = () => {
   const { openWindow, closeWindow, windows } = useWindowStore();
   const { activeLocation, setActiveLocation } = useLocationStore();
@@ -60,13 +63,26 @@ const Dock = () => {
     };
   }, []);
 
+  const inGames =
+    activeLocation?.type === "games" || GAME_IDS.has(activeLocation?.id);
+  const inTrash =
+    activeLocation?.type === "trash" || TRASH_IDS.has(activeLocation?.id);
+
   const toggleApp = (app) => {
     if (!app.canOpen) return;
 
+    if (app.id === "games") {
+      if (windows.finder?.isOpen && inGames) {
+        closeWindow("finder");
+      } else {
+        setActiveLocation(locations.games);
+        openWindow("finder");
+      }
+      return;
+    }
+
     if (app.id === "trash") {
-      const isShowingTrash =
-        windows.finder?.isOpen && activeLocation?.type === "trash";
-      if (isShowingTrash) {
+      if (windows.finder?.isOpen && inTrash) {
         closeWindow("finder");
       } else {
         setActiveLocation(locations.trash);
@@ -78,10 +94,15 @@ const Dock = () => {
     const win = windows[app.id];
     if (!win) return;
 
+    if (app.id === "finder" && windows.finder?.isOpen && (inGames || inTrash)) {
+      setActiveLocation(locations.work);
+      return;
+    }
+
     if (win.isOpen) {
       closeWindow(app.id);
     } else {
-      if (app.id === "finder" && activeLocation?.type === "trash") {
+      if (app.id === "finder" && (inGames || inTrash)) {
         setActiveLocation(locations.work);
       }
       openWindow(app.id);
@@ -89,11 +110,14 @@ const Dock = () => {
   };
 
   const isAppOpen = (id) => {
+    if (id === "games") {
+      return Boolean(windows.finder?.isOpen && inGames);
+    }
     if (id === "trash") {
-      return Boolean(windows.finder?.isOpen && activeLocation?.type === "trash");
+      return Boolean(windows.finder?.isOpen && inTrash);
     }
     if (id === "finder") {
-      return Boolean(windows.finder?.isOpen && activeLocation?.type !== "trash");
+      return Boolean(windows.finder?.isOpen && !inGames && !inTrash);
     }
     return Boolean(windows[id]?.isOpen);
   };
@@ -104,34 +128,39 @@ const Dock = () => {
         {dockApps.map(({ id, name, icon, canOpen }) => {
           const active = isAppOpen(id);
           return (
-            <div
-              key={id}
-              className="relative flex flex-col items-center justify-center"
-            >
-              <button
-                type="button"
-                className="dock-icon focus-visible:outline-2 focus-visible:outline-blue-400 rounded-xl"
-                aria-label={name}
-                aria-pressed={active}
-                data-tooltip-id="dock-tooltip"
-                data-tooltip-content={name}
-                data-tooltip-delay-show={150}
-                disabled={!canOpen}
-                onClick={() => toggleApp({ id, canOpen })}
-              >
-                <img
-                  src={asset(`/images/${icon}`)}
-                  alt={name}
-                  loading="lazy"
-                  className={canOpen ? "" : "opacity-60"}
+            <div key={id} className="flex items-center">
+              {id === "trash" && (
+                <span
+                  aria-hidden="true"
+                  className="w-px h-10 bg-white/25 mx-1.5 mb-2"
                 />
-              </button>
-              <span
-                aria-hidden="true"
-                className={`mt-0.5 size-1 rounded-full transition-opacity duration-200 ${
-                  active ? "bg-white/90 opacity-100" : "opacity-0"
-                }`}
-              />
+              )}
+              <div className="relative flex flex-col items-center justify-center">
+                <button
+                  type="button"
+                  className="dock-icon focus-visible:outline-2 focus-visible:outline-blue-400 rounded-xl"
+                  aria-label={name}
+                  aria-pressed={active}
+                  data-tooltip-id="dock-tooltip"
+                  data-tooltip-content={name}
+                  data-tooltip-delay-show={150}
+                  disabled={!canOpen}
+                  onClick={() => toggleApp({ id, canOpen })}
+                >
+                  <img
+                    src={asset(`/images/${icon}`)}
+                    alt={name}
+                    loading="lazy"
+                    className={canOpen ? "" : "opacity-60"}
+                  />
+                </button>
+                <span
+                  aria-hidden="true"
+                  className={`mt-0.5 size-1 rounded-full transition-opacity duration-200 ${
+                    active ? "bg-white/95 opacity-100" : "opacity-0"
+                  }`}
+                />
+              </div>
             </div>
           );
         })}

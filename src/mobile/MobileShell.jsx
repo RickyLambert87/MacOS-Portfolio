@@ -25,6 +25,11 @@ const MobileShell = () => {
   }, [activeApp]);
 
   const handleOpenApp = (appId) => {
+    if (appId === "games") {
+      setFilesStartFolder(locations.games);
+      setActiveApp("files");
+      return;
+    }
     if (appId === "archive") {
       setFilesStartFolder(locations.trash);
       setActiveApp("files");

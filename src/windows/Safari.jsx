@@ -47,7 +47,7 @@ const Safari = () => {
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search articles or https://ricky-dev.co.uk"
+              placeholder="Search articles or github.com/RickyLambert87"
               aria-label="Filter articles"
               className="flex-1"
             />
