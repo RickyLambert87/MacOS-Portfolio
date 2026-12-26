@@ -90,27 +90,69 @@ const dockApps = [
 const blogPosts = [
   {
     id: 1,
-    date: "May 5, 2023",
-    title:
-      "This was my first ever attempt at HTML and CSS, My Debut in Web Development",
+    date: "May 2023",
+    stage: "First Steps",
+    title: "Living Life On The Veg — My Debut in Web Development",
+    summary:
+      "My very first HTML and CSS project — learning semantic markup, responsive grids, and styling layouts from scratch.",
     image: "/images/veg.webp",
-    link: "https://github.com/TechsAvey2024/Living-Life-On-The-Veg",
+    link: "https://techsavey2024.github.io/Living-Life-On-The-Veg/",
+    cta: "View Live Site",
   },
   {
     id: 2,
-    date: "Sep 16, 2023",
-    title:
-      "I had to build this as it was my Grandmother's favourite game Yahtzee, made in HTML, CSS & JavaScript",
+    date: "Sep 2023 – Jul 2024",
+    stage: "JavaScript Games",
+    title: "Yahtzee for My Grandmother, Minimax Chess AI & Browser Games",
+    summary:
+      "Started by building Yahtzee in vanilla JS for my Grandmother, then pushed into algorithms and DOM state with a Minimax Chess AI, Snake, and a Pairs card game.",
     image: "/images/yahtzee.webp",
     link: "https://techsavey2024.github.io/Yahtzee-js/",
+    cta: "Play Yahtzee Live",
   },
   {
     id: 3,
-    date: "Apr 28, 2024",
-    title:
-      "Infinite Horizons: The goal of this project is to create a Blog web application using Node.js, Express.js, and EJS.",
+    date: "Apr 2024",
+    stage: "Backend Foundations",
+    title: "Infinite Horizons — Full-Stack Blog with Node, Express & EJS",
+    summary:
+      "Stepped into backend engineering by building a full CRUD blog web application with Express routing, server-side EJS templates, and live post management.",
     image: "/images/blog1.png",
-    link: "https://github.com/TechsAvey2024/infinite-horizons",
+    link: "https://techsavey2024.github.io/infinite-horizons/",
+    cta: "Explore Live",
+  },
+  {
+    id: 4,
+    date: "2025",
+    stage: "Full-Stack Commerce",
+    title: "Boutique Storefront — White-Label eCommerce & Stripe Checkout",
+    summary:
+      "Engineered a reusable storefront and admin dashboard with httpOnly JWT refresh cookies, MongoDB baskets, Cloudinary media, and server-verified Stripe payments.",
+    image: "/images/sprouts.webp",
+    link: "https://github.com/RickyLambert87/boutique-storefront-template",
+    cta: "View on GitHub",
+  },
+  {
+    id: 5,
+    date: "2026",
+    stage: "AI, Realtime & Security",
+    title: "Shipping Relay, Gate 35, Parley, Jot & PATCHBAY",
+    summary:
+      "Levelled up to React 19, Next.js 15, TypeScript, tRPC, PostgreSQL / Supabase RLS, local Mac AI, E2B sandboxes, and real-time collaborative apps with interactive live demos.",
+    image: "/images/projects/relay-desk.webp",
+    link: "https://rickylambert87.github.io/relay/",
+    cta: "Try Relay Live",
+  },
+  {
+    id: 6,
+    date: "Present",
+    stage: "OS Craft",
+    title: "Interactive macOS Desktop & iPhone (iOS) Portfolio",
+    summary:
+      "Designed and engineered this dual-shell portfolio with a draggable macOS desktop, native iPhone home screen, playable Games library, WebP media, and an executive CV reader.",
+    image: "/images/projects/jot-home.webp",
+    link: "https://github.com/RickyLambert87/MacOS-Portfolio",
+    cta: "View Source",
   },
 ];
 
@@ -781,14 +823,14 @@ const ABOUT_LOCATION = {
       icon: "/images/txt.png",
       kind: "file",
       fileType: "txt",
-      subtitle: "Meet the Developer Behind the Code",
+      subtitle: "Full-Stack Software Developer · United Kingdom",
       image: "/images/me.webp",
       imageStyle: "avatar",
       description: [
-        "Hey! I’m Ricky 👋, a self-taught full-stack and Web3 developer who loves building practical, design-led web applications from scratch.",
-        "I focus on TypeScript, React 19, Next.js 15, Node.js, PostgreSQL/Supabase, AI workflows, and smart contracts—all about making apps run smooth, fast, and intuitive.",
-        "I care deeply about clean UI, calm UX, security-first engineering, and writing code that’s readable, maintainable, and genuinely useful.",
-        "When I’m not coding, you’ll find me experimenting with local Mac AI, exploring new frameworks, or geeking out over the latest dev tools 😎",
+        "Hey, I’m Ricky — a self-taught full-stack developer based in the UK who went from writing my very first HTML page in 2023 to shipping full-stack Next.js 15, AI, real-time, and Web3 web applications from scratch.",
+        "My core stack centres on React 19, Next.js 15, TypeScript, Node.js, tRPC, PostgreSQL / Supabase, and Stripe — alongside hands-on work with private local Mac AI (Ollama & LM Studio), E2B code sandboxes, voice AI, and Solidity smart contracts.",
+        "I care deeply about calm, intuitive interfaces, mobile-first craft, and security-conscious engineering — including Row-Level Security (RLS), write-only AES-256 vaults, httpOnly auth, and strict CSP headers.",
+        "Every featured build in this portfolio is public on GitHub with live interactive previews you can try straight away — plus a Games folder with the playable browser games I built along the way, starting with Yahtzee for my Grandmother.",
       ],
     },
   ],

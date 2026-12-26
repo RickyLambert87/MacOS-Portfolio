@@ -1,19 +1,60 @@
 import { useState } from "react";
 import { locations } from "#constants";
 import { asset } from "#lib/asset";
-import { ChevronRight, Code2, FileText, FolderOpen, Mail, X } from "lucide-react";
+import {
+  ChevronRight,
+  Code2,
+  FileText,
+  FolderOpen,
+  Gamepad2,
+  Mail,
+  MapPin,
+  X,
+} from "lucide-react";
 import IOSAppSheet from "../IOSAppSheet";
 
 const aboutItems = locations.about?.children ?? [];
 const bioItem = aboutItems.find((item) => item.fileType === "txt");
 const aboutPhotos = aboutItems.filter((item) => item.fileType === "img");
 const projectCount = locations.work?.children?.length ?? 0;
+const gamesCount = locations.games?.children?.length ?? 0;
 
 const QUICK_LINKS = [
-  { id: "files", label: "Explore Projects", sub: `${projectCount} public builds & live demos`, icon: FolderOpen, tint: "bg-blue-500" },
-  { id: "terminal", label: "Tech Stack & Skills", sub: "React 19, Next.js 15, Postgres, AI & Web3", icon: Code2, tint: "bg-emerald-500" },
-  { id: "resume", label: "View Resume", sub: "PDF preview & download", icon: FileText, tint: "bg-rose-500" },
-  { id: "contact", label: "Get in Touch", sub: "Email & social links", icon: Mail, tint: "bg-indigo-500" },
+  {
+    id: "files",
+    label: "Explore Projects",
+    sub: `${projectCount} public builds & live demos`,
+    icon: FolderOpen,
+    tint: "bg-blue-500",
+  },
+  {
+    id: "games",
+    label: "Playable Games",
+    sub: `${gamesCount} browser games built from scratch`,
+    icon: Gamepad2,
+    tint: "bg-indigo-500",
+  },
+  {
+    id: "terminal",
+    label: "Tech Stack & Skills",
+    sub: "React 19, Next.js 15, Postgres, AI & Web3",
+    icon: Code2,
+    tint: "bg-emerald-500",
+  },
+  {
+    id: "resume",
+    label: "Curriculum Vitae",
+    sub: "Executive CV reader & printable A4 PDF",
+    icon: FileText,
+    tint: "bg-rose-500",
+  },
+  {
+    id: "contact",
+    label: "Get in Touch",
+    sub: "Direct email & GitHub profile",
+    icon: Mail,
+    tint: "bg-slate-800",
+  },
 ];
 
 const MobileAboutApp = ({ onGoHome, onOpenApp }) => {
@@ -22,19 +63,35 @@ const MobileAboutApp = ({ onGoHome, onOpenApp }) => {
   return (
     <IOSAppSheet title="About Me" onBack={onGoHome} onGoHome={onGoHome}>
       <div className="p-4 space-y-4 pb-6">
-        <section className="rounded-2xl bg-white p-5 shadow-sm border border-gray-200/70 text-center space-y-3">
-          <img
-            src={bioItem?.image || asset("/images/me.webp")}
-            alt="Ricky"
-            className="size-24 mx-auto rounded-full object-cover border-4 border-gray-100 shadow-md"
-          />
-          <div>
-            <h2 className="text-xl font-bold text-gray-900">Ricky Lambert</h2>
-            <p className="text-sm text-gray-500 mt-0.5">
-              {bioItem?.subtitle || "Meet the Developer Behind the Code"}
-            </p>
+        {/* Executive Dark Header + Bio Card */}
+        <section className="rounded-3xl bg-white shadow-sm border border-gray-200/80 overflow-hidden">
+          <div className="bg-gradient-to-br from-[#0f172a] via-[#131d35] to-[#111827] px-5 py-5 text-white flex items-center gap-4">
+            <div className="relative shrink-0">
+              <img
+                src={bioItem?.image || asset("/images/me.webp")}
+                alt="Ricky Lambert"
+                className="size-18 rounded-2xl object-cover ring-2 ring-white/25 shadow-lg"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute -bottom-1 -right-1 size-3.5 rounded-full bg-emerald-400 ring-2 ring-[#0f172a]"
+              />
+            </div>
+            <div className="min-w-0 flex-1">
+              <h2 className="text-xl font-bold tracking-tight text-white">
+                Ricky Lambert
+              </h2>
+              <p className="text-xs text-slate-300 mt-0.5">
+                Full-Stack Software Developer
+              </p>
+              <p className="inline-flex items-center gap-1 text-[11px] text-slate-400 mt-1">
+                <MapPin className="size-3" />
+                United Kingdom &middot; Open to Opportunities
+              </p>
+            </div>
           </div>
-          <div className="text-left space-y-3 pt-2 text-[15px] leading-relaxed text-gray-700">
+
+          <div className="p-5 space-y-3 text-[14.5px] leading-relaxed text-gray-700">
             {bioItem?.description?.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
             ))}
@@ -68,9 +125,9 @@ const MobileAboutApp = ({ onGoHome, onOpenApp }) => {
 
         <section className="space-y-2">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-500 px-1">
-            Quick Jump
+            Explore Portfolio
           </h3>
-          <div className="rounded-2xl bg-white shadow-sm border border-gray-200/70 overflow-hidden">
+          <div className="rounded-2xl bg-white shadow-sm border border-gray-200/80 overflow-hidden">
             <ul className="divide-y divide-gray-100">
               {QUICK_LINKS.map((item) => {
                 const Icon = item.icon;
