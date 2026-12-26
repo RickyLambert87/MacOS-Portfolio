@@ -134,29 +134,42 @@ const IOSHomeScreen = ({ onOpenApp, onOpenProject }) => {
               See All
             </button>
           </div>
-          <div className="grid grid-cols-2 gap-2">
-            {featuredProjects.map((project) => (
-              <button
-                key={project.id}
-                type="button"
-                onClick={() => onOpenProject(project)}
-                className="min-h-[52px] px-2.5 py-2 rounded-2xl bg-white/10 hover:bg-white/16 active:scale-[0.97] border border-white/12 flex items-center gap-2 text-left transition-all cursor-pointer"
-              >
-                <span className="size-8 rounded-xl bg-sky-500/25 border border-sky-300/30 flex items-center justify-center shrink-0">
-                  <FolderOpen className="size-4 text-sky-200" />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-[12px] font-semibold text-white truncate leading-tight">
-                    {project.name}
-                  </p>
-                  {project.tagline && (
-                    <p className="text-[10px] text-white/70 truncate mt-0.5 leading-tight">
-                      {project.tagline}
-                    </p>
-                  )}
-                </div>
-              </button>
-            ))}
+          <div className="grid grid-cols-2 gap-1.5">
+            {featuredProjects.map((project, idx) => {
+              const isFullWidthSpotlight =
+                idx === 0 && featuredProjects.length % 2 === 1;
+              return (
+                <button
+                  key={project.id}
+                  type="button"
+                  onClick={() => onOpenProject(project)}
+                  className={`${
+                    isFullWidthSpotlight ? "col-span-2" : ""
+                  } min-h-[46px] px-2.5 py-1.5 rounded-2xl bg-white/10 hover:bg-white/16 active:scale-[0.97] border border-white/12 flex items-center gap-2 text-left transition-all cursor-pointer`}
+                >
+                  <span className="size-7 rounded-xl bg-sky-500/25 border border-sky-300/30 flex items-center justify-center shrink-0">
+                    <FolderOpen className="size-3.5 text-sky-200" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5">
+                      <p className="text-[12px] font-semibold text-white truncate leading-tight">
+                        {project.name}
+                      </p>
+                      {isFullWidthSpotlight && (
+                        <span className="px-1.5 py-0.2 rounded-full bg-amber-400/20 border border-amber-300/35 text-[9px] font-bold uppercase tracking-wider text-amber-200 shrink-0">
+                          New
+                        </span>
+                      )}
+                    </div>
+                    {project.tagline && (
+                      <p className="text-[10px] text-white/70 truncate mt-0.5 leading-tight">
+                        {project.tagline}
+                      </p>
+                    )}
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </section>
       </div>

@@ -89,24 +89,21 @@ const CV_PROJECTS = [
     ],
   },
   {
-    title: "Jot, Boutique Storefront & Interactive macOS / iOS Portfolio",
+    title: "H-IDE, Jot & Boutique Storefront",
     stack:
-      "Next.js 15, Convex, Liveblocks · React, Express, MongoDB, Stripe · Vite, Zustand, GSAP",
+      "Next.js 16, Convex, CodeMirror, WebContainer · Liveblocks · React, Express, MongoDB, Stripe",
     links: [
+      { label: "H-IDE Demo", href: "https://rickylambert87.github.io/H-IDE/" },
       { label: "Jot Demo", href: "https://rickylambert87.github.io/jot/" },
       {
         label: "Storefront Repo",
         href: "https://github.com/RickyLambert87/boutique-storefront-template",
       },
-      {
-        label: "Portfolio Repo",
-        href: "https://github.com/RickyLambert87/MacOS-Portfolio",
-      },
     ],
     bullets: [
+      "H-IDE: Hybrid browser-based AI code editor steering local Mac models (LM Studio / Ollama) and cloud AI with CodeMirror, WebContainer preview, and xterm.js.",
       "Jot: Real-time collaborative notes and rich-text document workspace with synced checklists, pastel cards, sidebar labels, and slide-out comments.",
       "Boutique Storefront: White-label e-commerce storefront and admin dashboard with httpOnly JWT refresh cookies, persistent basket, loyalty coupons, and server-verified Stripe Checkout.",
-      "Interactive Portfolio: Dual-shell macOS desktop and iPhone iOS portfolio sharing one state layer, optimised with lazy loading and WebP assets.",
     ],
   },
 ];

@@ -286,6 +286,20 @@ const blogPosts = [
   },
   {
     id: 15,
+    date: "2026",
+    stage: "Hybrid AI IDE",
+    shortTitle: "H-IDE",
+    title: "H-IDE — Calm Browser-Based Hybrid AI Code Editor",
+    summary:
+      "Built a hybrid AI IDE steering local Mac models (LM Studio & Ollama) and cloud AI in one workspace with CodeMirror, WebContainer preview, and xterm.js.",
+    tech: ["Next.js 16", "React 19", "Convex", "WebContainer", "Local Mac AI"],
+    image: "/images/projects/hide-dashboard.webp",
+    link: "https://rickylambert87.github.io/H-IDE/",
+    repo: "https://github.com/RickyLambert87/H-IDE",
+    cta: "Try H-IDE Live",
+  },
+  {
+    id: 16,
     date: "Present",
     stage: "OS Craft",
     shortTitle: "macOS & iOS OS",
@@ -303,7 +317,7 @@ const blogPosts = [
 const techStack = [
   {
     category: "Frontend",
-    items: ["React 19", "Next.js 15", "TypeScript", "Vite"],
+    items: ["React 19", "Next.js 16", "TypeScript", "Vite"],
   },
   {
     category: "Styling & UI",
@@ -428,6 +442,71 @@ const WORK_LOCATION = {
   icon: "/icons/work.svg",
   kind: "folder",
   children: [
+    // ▶ Project 0 — H-IDE
+    {
+      id: 100,
+      name: "H-IDE",
+      tagline: "Hybrid Local & Cloud AI Code Editor",
+      icon: "/images/folder.png",
+      kind: "folder",
+      children: [
+        {
+          id: 1,
+          name: "H-IDE Overview.txt",
+          icon: "/images/txt.png",
+          kind: "file",
+          fileType: "txt",
+          subtitle: "Calm, Hybrid Browser-Based AI Code Editor (Local Mac + Cloud)",
+          image: "/images/projects/hide-dashboard.webp",
+          description: [
+            "H-IDE is a calm, hybrid browser-based AI code editor that steers both zero-cost local Mac AI models (LM Studio & Ollama over 127.0.0.1) and cloud providers (Gemini, OpenRouter, OpenAI, Claude) from one unified workspace.",
+            "Features ghost-text inline autocomplete, Cmd+K Quick Edit with documentation URL scraping, an Inngest AgentKit coding assistant, a theme-aware CodeMirror editor (Dark & Light), in-browser WebContainer preview & xterm.js terminal, and direct GitHub import/export.",
+            "Built with Next.js 16, React 19, TypeScript, Convex real-time database, CodeMirror, WebContainer, xterm.js, and Inngest AgentKit.",
+          ],
+        },
+        {
+          id: 2,
+          name: "Live Preview",
+          icon: "/images/safari.png",
+          kind: "file",
+          fileType: "url",
+          href: "https://rickylambert87.github.io/H-IDE/",
+        },
+        {
+          id: 3,
+          name: "GitHub Repo",
+          icon: "/images/github-app.svg",
+          kind: "file",
+          fileType: "url",
+          href: "https://github.com/RickyLambert87/H-IDE",
+        },
+        {
+          id: 4,
+          name: "Home Dashboard.webp",
+          icon: "/images/projects/hide-dashboard.webp",
+          kind: "file",
+          fileType: "img",
+          imageUrl: "/images/projects/hide-dashboard.webp",
+        },
+        {
+          id: 5,
+          name: "IDE Workspace.webp",
+          icon: "/images/projects/hide-workspace.webp",
+          kind: "file",
+          fileType: "img",
+          imageUrl: "/images/projects/hide-workspace.webp",
+        },
+        {
+          id: 6,
+          name: "Mobile View.webp",
+          icon: "/images/projects/hide-mobile.webp",
+          kind: "file",
+          fileType: "img",
+          imageUrl: "/images/projects/hide-mobile.webp",
+        },
+      ],
+    },
+
     // ▶ Project 1 — Relay
     {
       id: 101,

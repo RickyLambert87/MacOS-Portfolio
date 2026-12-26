@@ -136,7 +136,7 @@ const Contact = () => {
                   {GITHUB_HANDLE}
                 </p>
                 <p className="text-xs text-zinc-400">
-                  Source code, 6 public apps &amp; 4 playable games.
+                  Source code, 7 public apps &amp; 4 playable games.
                 </p>
               </div>
               <span className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 group-hover:bg-white/16 text-xs font-semibold text-white transition-colors">

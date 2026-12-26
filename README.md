@@ -20,9 +20,9 @@ An interactive developer portfolio built with React, Vite, Tailwind CSS, Zustand
 - **iPhone iOS Shell (`< 768px`):** Automatically switches via `useSyncExternalStore` (`useIsMobile`) into an iOS status bar + Dynamic Island pill, frosted-glass profile widget, 4-column squircle app grid, featured projects widget, 4-app glass Dock, and 7 full-screen touch-friendly iOS apps over a custom SVG iOS silk-wave wallpaper.
 
 ### Built-In Portfolio Apps
-- **Portfolio, Games & Archive (Finder & iOS Files):** Browse 6 featured public apps with live previews and screenshots, a dedicated **Games** folder with 4 playable browser games (`Chess AI`, `Yahtzee.js`, `Snake.js`, `Av-a-Card-Go`), and an **Archive** of earlier GitHub builds.
+- **Portfolio, Games & Archive (Finder & iOS Files):** Browse 7 featured public apps (including **H-IDE**, **Relay**, **Gate 35**, **Parley**, **Jot**, **PATCHBAY**, and **Boutique Storefront**) with live previews and screenshots, a dedicated **Games** folder with 4 playable browser games (`Chess AI`, `Yahtzee.js`, `Snake.js`, `Av-a-Card-Go`), and an **Archive** of earlier GitHub builds.
 - **Curriculum Vitae:** Razor-sharp native interactive CV reader on both Mac and iPhone paired with one-tap printable A4 PDF download (`Ricky-Lambert-CV.pdf`).
-- **Articles (Safari):** Showcases development journey posts with live search filtering.
+- **Coding Journey Slideshow (Safari / Articles):** Interactive 16-slide chronological showcase covering every public build from 2023 to today, with clickable arrows, auto-play, keyboard/swipe controls, and a thumbnail filmstrip.
 - **Skills (Terminal):** Clean tech-stack overview styled as a desktop terminal and dark-mode iOS terminal.
 - **Photos (Gallery):** Responsive photo grid with full-screen lightbox viewing and next/previous navigation on mobile.
 - **Contact:** Executive Apple-style contact sheet with `manlikelam7@gmail.com` (direct `mailto:` + copy-to-clipboard), GitHub profile link, and an interactive quick-message Mail composer.
