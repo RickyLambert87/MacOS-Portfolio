@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { CONTACT_EMAIL, socials } from "#constants";
+import { asset } from "#lib/asset";
 import { Check, Copy, ExternalLink, Mail } from "lucide-react";
 import IOSAppSheet from "../IOSAppSheet";
 
@@ -22,7 +23,7 @@ const MobileContactApp = ({ onGoHome }) => {
         {/* iOS Contact Card Header */}
         <section className="pt-2 text-center space-y-2.5">
           <img
-            src="/images/me.webp"
+            src={asset("/images/me.webp")}
             alt="Ricky"
             className="size-24 mx-auto rounded-full object-cover border-4 border-white shadow-md"
           />

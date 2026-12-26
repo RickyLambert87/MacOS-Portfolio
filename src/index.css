@@ -8,7 +8,7 @@ body {
   overflow: hidden;
   height: 100dvh;
   background-color: #0b0c10;
-  background-image: url("/images/wallpaper.webp");
+  background-image: var(--desktop-wallpaper, url("/images/wallpaper.webp"));
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
@@ -18,7 +18,7 @@ body {
   html,
   body {
     background-color: #050b1f;
-    background-image: url("/images/iphone-wallpaper.svg");
+    background-image: var(--mobile-wallpaper, url("/images/iphone-wallpaper.svg"));
   }
 }
 

@@ -1,4 +1,5 @@
 import { dockApps, locations } from "#constants";
+import { asset } from "#lib/asset";
 import { useGSAP } from "@gsap/react";
 import { useRef } from "react";
 import { Tooltip } from "react-tooltip";
@@ -119,7 +120,7 @@ const Dock = () => {
                 onClick={() => toggleApp({ id, canOpen })}
               >
                 <img
-                  src={`/images/${icon}`}
+                  src={asset(`/images/${icon}`)}
                   alt={name}
                   loading="lazy"
                   className={canOpen ? "" : "opacity-60"}

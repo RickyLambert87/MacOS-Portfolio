@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { locations } from "#constants";
+import { asset } from "#lib/asset";
 import { ChevronRight, Code2, FileText, FolderOpen, Mail, X } from "lucide-react";
 import IOSAppSheet from "../IOSAppSheet";
 
@@ -23,7 +24,7 @@ const MobileAboutApp = ({ onGoHome, onOpenApp }) => {
       <div className="p-4 space-y-4 pb-6">
         <section className="rounded-2xl bg-white p-5 shadow-sm border border-gray-200/70 text-center space-y-3">
           <img
-            src={bioItem?.image || "/images/me.webp"}
+            src={bioItem?.image || asset("/images/me.webp")}
             alt="Ricky"
             className="size-24 mx-auto rounded-full object-cover border-4 border-gray-100 shadow-md"
           />

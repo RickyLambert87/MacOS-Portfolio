@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Download } from "lucide-react";
 import { Document, Page, pdfjs } from "react-pdf";
+import { asset } from "#lib/asset";
 import IOSAppSheet from "../IOSAppSheet";
 
 import "react-pdf/dist/Page/AnnotationLayer.css";
@@ -10,6 +11,8 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   "pdfjs-dist/build/pdf.worker.min.mjs",
   import.meta.url
 ).toString();
+
+const RESUME_PDF_URL = asset("/files/resume.pdf");
 
 const MobileResumeApp = ({ onGoHome }) => {
   const containerRef = useRef(null);
@@ -38,7 +41,7 @@ const MobileResumeApp = ({ onGoHome }) => {
       onGoHome={onGoHome}
       rightAction={
         <a
-          href="/files/resume.pdf"
+          href={RESUME_PDF_URL}
           download
           aria-label="Download Resume PDF"
           className="min-h-[44px] px-2 inline-flex items-center gap-1 text-sm font-semibold text-[#007AFF] active:opacity-60"
@@ -50,7 +53,7 @@ const MobileResumeApp = ({ onGoHome }) => {
     >
       <div ref={containerRef} className="p-3 flex flex-col items-center gap-3">
         <Document
-          file="/files/resume.pdf"
+          file={RESUME_PDF_URL}
           onLoadSuccess={({ numPages: loadedPages }) => setNumPages(loadedPages)}
           loading={
             <div className="w-full rounded-2xl bg-white p-10 text-center text-sm text-gray-500 shadow-sm">
@@ -63,7 +66,7 @@ const MobileResumeApp = ({ onGoHome }) => {
                 Could not preview the PDF on this browser.
               </p>
               <a
-                href="/files/resume.pdf"
+                href={RESUME_PDF_URL}
                 download
                 className="min-h-[44px] px-5 rounded-xl bg-[#007AFF] text-white text-sm font-semibold inline-flex items-center gap-2"
               >
@@ -89,7 +92,7 @@ const MobileResumeApp = ({ onGoHome }) => {
         </Document>
 
         <a
-          href="/files/resume.pdf"
+          href={RESUME_PDF_URL}
           download
           className="w-full max-w-sm min-h-[48px] rounded-2xl bg-[#007AFF] text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition-transform"
         >

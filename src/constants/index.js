@@ -1,3 +1,5 @@
+import { resolveAssetTree } from "#lib/asset";
+
 const navLinks = [
   {
     id: 1,
@@ -217,15 +219,21 @@ const gallery = [
 
 const CONTACT_EMAIL = "Ricky-dev@outlook.com";
 
+const resolvedNavIcons = resolveAssetTree(navIcons);
+const resolvedBlogPosts = resolveAssetTree(blogPosts);
+const resolvedSocials = resolveAssetTree(socials);
+const resolvedPhotosLinks = resolveAssetTree(photosLinks);
+const resolvedGallery = resolveAssetTree(gallery);
+
 export {
   navLinks,
-  navIcons,
+  resolvedNavIcons as navIcons,
   dockApps,
-  blogPosts,
+  resolvedBlogPosts as blogPosts,
   techStack,
-  socials,
-  photosLinks,
-  gallery,
+  resolvedSocials as socials,
+  resolvedPhotosLinks as photosLinks,
+  resolvedGallery as gallery,
   CONTACT_EMAIL,
 };
 
@@ -665,12 +673,12 @@ const TRASH_LOCATION = {
   ],
 };
 
-export const locations = {
+export const locations = resolveAssetTree({
   work: WORK_LOCATION,
   about: ABOUT_LOCATION,
   resume: RESUME_LOCATION,
   trash: TRASH_LOCATION,
-};
+});
 
 const INITIAL_Z_INDEX = 1000;
 

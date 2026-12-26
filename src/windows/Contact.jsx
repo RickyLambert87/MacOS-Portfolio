@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { WindowControls } from "#components";
 import { CONTACT_EMAIL, socials } from "#constants";
+import { asset } from "#lib/asset";
 import WindowWrapper from "#hoc/WindowWrapper";
 import { Check, Copy, Mail } from "lucide-react";
 
@@ -26,7 +27,7 @@ const Contact = () => {
       <div className="p-5 space-y-5">
         <div className="flex items-center gap-4">
           <img
-            src="/images/me.webp"
+            src={asset("/images/me.webp")}
             alt="Ricky"
             className="size-20 rounded-full object-cover"
           />

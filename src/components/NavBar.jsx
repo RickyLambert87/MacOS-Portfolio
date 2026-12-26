@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { navIcons, navLinks } from "#constants";
+import { asset } from "#lib/asset";
 import useWindowStore from "#store/window";
 import dayjs from "dayjs";
 
@@ -15,7 +16,7 @@ const NavBar = () => {
   return (
     <nav className="macos-menubar" aria-label="macOS menu bar">
       <div>
-        <img src="/images/logo.svg" alt="Apple logo" />
+        <img src={asset("/images/logo.svg")} alt="Apple logo" />
         <p className="font-bold">Ricky&apos;s Portfolio</p>
 
         <ul>

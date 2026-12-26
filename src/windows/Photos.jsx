@@ -1,5 +1,6 @@
 import { WindowControls } from "#components";
 import { gallery, photosLinks } from "#constants";
+import { asset } from "#lib/asset";
 import WindowWrapper from "#hoc/WindowWrapper";
 import useWindowStore from "#store/window";
 import { Search, Share2 } from "lucide-react";
@@ -48,7 +49,7 @@ const Photos = () => {
                   openWindow("imgfile", {
                     id,
                     name: title || `Gallery ${id}`,
-                    icon: "/images/image.png",
+                    icon: asset("/images/image.png"),
                     kind: "file",
                     fileType: "img",
                     imageUrl: img,

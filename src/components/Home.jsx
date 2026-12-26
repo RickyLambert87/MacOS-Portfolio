@@ -1,4 +1,5 @@
 import { locations } from "#constants";
+import { asset } from "#lib/asset";
 import useLocationStore from "#store/location";
 import useWindowStore from "#store/window";
 import { useGSAP } from "@gsap/react";
@@ -29,7 +30,7 @@ const Home = () => {
             className="group folder cursor-pointer"
             onClick={() => handleOpenProjectFinder(project)}
           >
-            <img src="/images/folder.png" alt={project.name} />
+            <img src={asset("/images/folder.png")} alt={project.name} />
             <p>{project.name}</p>
           </li>
         ))}

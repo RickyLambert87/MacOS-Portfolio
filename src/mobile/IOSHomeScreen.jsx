@@ -1,17 +1,18 @@
 import { locations } from "#constants";
+import { asset } from "#lib/asset";
 import { FileText, FolderOpen, User } from "lucide-react";
 import IOSStatusBar from "./IOSStatusBar";
 import IOSDock from "./IOSDock";
 
 const HOME_APPS = [
-  { id: "files", label: "Portfolio", icon: "/images/finder.png" },
+  { id: "files", label: "Portfolio", icon: asset("/images/finder.png") },
   { id: "about", label: "About Me", custom: "about" },
-  { id: "terminal", label: "Skills", icon: "/images/terminal.png" },
-  { id: "safari", label: "Articles", icon: "/images/safari.png" },
-  { id: "photos", label: "Photos", icon: "/images/photos.png" },
+  { id: "terminal", label: "Skills", icon: asset("/images/terminal.png") },
+  { id: "safari", label: "Articles", icon: asset("/images/safari.png") },
+  { id: "photos", label: "Photos", icon: asset("/images/photos.png") },
   { id: "resume", label: "Resume", custom: "resume" },
-  { id: "contact", label: "Contact", icon: "/images/contact.png" },
-  { id: "archive", label: "Archive", icon: "/images/trash.webp", framed: true },
+  { id: "contact", label: "Contact", icon: asset("/images/contact.png") },
+  { id: "archive", label: "Archive", icon: asset("/images/trash.webp"), framed: true },
 ];
 
 const featuredProjects = locations.work?.children ?? [];
@@ -30,7 +31,7 @@ const IOSHomeScreen = ({ onOpenApp, onOpenProject }) => {
           <div className="flex items-center gap-3.5">
             <div className="relative shrink-0">
               <img
-                src="/images/me.webp"
+                src={asset("/images/me.webp")}
                 alt="Ricky"
                 className="size-14 rounded-2xl object-cover border border-white/25 shadow-md"
               />

@@ -1,10 +1,11 @@
 import { FileText } from "lucide-react";
+import { asset } from "#lib/asset";
 
 const DOCK_ITEMS = [
-  { id: "files", label: "Portfolio", icon: "/images/finder.png" },
-  { id: "terminal", label: "Skills", icon: "/images/terminal.png" },
+  { id: "files", label: "Portfolio", icon: asset("/images/finder.png") },
+  { id: "terminal", label: "Skills", icon: asset("/images/terminal.png") },
   { id: "resume", label: "Resume", isResume: true },
-  { id: "contact", label: "Contact", icon: "/images/contact.png" },
+  { id: "contact", label: "Contact", icon: asset("/images/contact.png") },
 ];
 
 const IOSDock = ({ onOpenApp }) => {
