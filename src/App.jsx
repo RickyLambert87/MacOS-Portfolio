@@ -4,8 +4,11 @@ import { Draggable } from "gsap/Draggable";
 
 import { Dock, Home, NavBar, Welcome } from "#components";
 import useWindowStore from "#store/window";
+import useIsMobile from "./hooks/useIsMobile";
 
 gsap.registerPlugin(Draggable);
+
+const MobileShell = lazy(() => import("./mobile/MobileShell"));
 
 const Terminal = lazy(() => import("#windows/Terminal"));
 const Safari = lazy(() => import("#windows/Safari"));
@@ -27,7 +30,7 @@ const WINDOW_COMPONENTS = [
   ["photos", Photos],
 ];
 
-const App = () => {
+const DesktopShell = () => {
   const windows = useWindowStore((state) => state.windows);
   const closeTopWindow = useWindowStore((state) => state.closeTopWindow);
 
@@ -56,6 +59,20 @@ const App = () => {
       </Suspense>
     </main>
   );
+};
+
+const App = () => {
+  const isMobile = useIsMobile();
+
+  if (isMobile) {
+    return (
+      <Suspense fallback={<main className="w-dvw h-dvh" />}>
+        <MobileShell />
+      </Suspense>
+    );
+  }
+
+  return <DesktopShell />;
 };
 
 export default App;

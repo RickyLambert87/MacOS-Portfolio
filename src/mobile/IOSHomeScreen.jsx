@@ -1,0 +1,163 @@
+import { locations } from "#constants";
+import { ChevronRight, FileText, FolderOpen, User } from "lucide-react";
+import IOSStatusBar from "./IOSStatusBar";
+import IOSDock from "./IOSDock";
+
+const HOME_APPS = [
+  { id: "files", label: "Portfolio", icon: "/images/finder.png" },
+  { id: "about", label: "About Me", custom: "about" },
+  { id: "terminal", label: "Skills", icon: "/images/terminal.png" },
+  { id: "safari", label: "Articles", icon: "/images/safari.png" },
+  { id: "photos", label: "Photos", icon: "/images/photos.png" },
+  { id: "resume", label: "Resume", custom: "resume" },
+  { id: "contact", label: "Contact", icon: "/images/contact.png" },
+  { id: "archive", label: "Archive", icon: "/images/trash.webp", framed: true },
+];
+
+const featuredProjects = locations.work?.children ?? [];
+
+const IOSHomeScreen = ({ onOpenApp, onOpenProject }) => {
+  return (
+    <div className="w-full h-full flex flex-col justify-between bg-gradient-to-b from-black/25 via-transparent to-black/45">
+      <IOSStatusBar tone="light" />
+
+      <div className="flex-1 min-h-0 overflow-y-auto px-5 pt-2 pb-3 flex flex-col gap-5 max-w-[430px] w-full mx-auto">
+        {/* Top 4x2 iOS Intro Glass Widget */}
+        <section
+          aria-label="Profile overview"
+          className="rounded-[26px] bg-white/12 backdrop-blur-2xl border border-white/18 p-4 shadow-2xl text-white"
+        >
+          <div className="flex items-center gap-3.5">
+            <div className="relative shrink-0">
+              <img
+                src="/images/me.webp"
+                alt="Ricky"
+                className="size-14 rounded-2xl object-cover border border-white/25 shadow-md"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute -bottom-1 -right-1 size-3.5 rounded-full bg-emerald-400 border-2 border-[#14161d]"
+              />
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-white/65">
+                Ricky-Dev
+              </p>
+              <h1 className="text-[19px] font-bold leading-tight truncate">
+                Hey, I&apos;m Ricky
+              </h1>
+              <p className="text-xs text-white/80 mt-0.5">
+                Full-Stack &amp; Web3 Developer
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2 mt-3.5">
+            <button
+              type="button"
+              onClick={() => onOpenApp("about")}
+              className="min-h-[40px] rounded-xl bg-white/16 hover:bg-white/22 active:scale-[0.98] transition-all text-xs font-semibold text-white flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <User className="size-3.5" />
+              About Me
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenApp("resume")}
+              className="min-h-[40px] rounded-xl bg-[#007AFF] hover:bg-[#0071eb] active:scale-[0.98] transition-all text-xs font-semibold text-white flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
+            >
+              <FileText className="size-3.5" />
+              View Resume
+            </button>
+          </div>
+        </section>
+
+        {/* 4-column iOS App Grid */}
+        <section aria-label="Portfolio apps">
+          <div className="grid grid-cols-4 gap-x-4 gap-y-4">
+            {HOME_APPS.map(({ id, label, icon, custom, framed }) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => onOpenApp(id)}
+                className="flex flex-col items-center gap-1.5 group cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-400 rounded-2xl"
+              >
+                <span
+                  className={`size-[60px] rounded-[15px] flex items-center justify-center transition-transform duration-150 active:scale-90 shadow-lg overflow-hidden ${
+                    framed
+                      ? "bg-white/15 backdrop-blur-xl border border-white/25 p-2"
+                      : ""
+                  }`}
+                >
+                  {custom === "about" ? (
+                    <span className="size-full rounded-[15px] bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-600 flex items-center justify-center text-white border border-white/25">
+                      <User className="size-7 stroke-[2]" />
+                    </span>
+                  ) : custom === "resume" ? (
+                    <span className="size-full rounded-[15px] bg-gradient-to-br from-rose-500 to-red-600 flex flex-col items-center justify-center text-white border border-white/25">
+                      <FileText className="size-6 stroke-[2]" />
+                      <span className="text-[9px] font-bold tracking-wider uppercase mt-0.5">
+                        PDF
+                      </span>
+                    </span>
+                  ) : (
+                    <img
+                      src={icon}
+                      alt=""
+                      className="size-full object-contain drop-shadow"
+                    />
+                  )}
+                </span>
+                <span className="text-[11px] font-medium text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)] leading-tight text-center">
+                  {label}
+                </span>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        {/* Pinned Featured Projects Widget */}
+        <section
+          aria-label="Featured projects"
+          className="rounded-[24px] bg-white/10 backdrop-blur-2xl border border-white/16 p-3.5 shadow-xl text-white"
+        >
+          <div className="flex items-center justify-between mb-2 px-1">
+            <h2 className="text-[11px] font-semibold uppercase tracking-wider text-white/65">
+              Featured Projects
+            </h2>
+            <button
+              type="button"
+              onClick={() => onOpenApp("files")}
+              className="text-[11px] font-semibold text-sky-300 cursor-pointer"
+            >
+              See All
+            </button>
+          </div>
+          <ul className="divide-y divide-white/10">
+            {featuredProjects.map((project) => (
+              <li key={project.id}>
+                <button
+                  type="button"
+                  onClick={() => onOpenProject(project)}
+                  className="w-full min-h-[44px] py-2 px-1 flex items-center gap-3 text-left active:bg-white/10 rounded-xl transition-colors cursor-pointer"
+                >
+                  <span className="size-8 rounded-lg bg-sky-500/20 border border-sky-400/25 flex items-center justify-center shrink-0">
+                    <FolderOpen className="size-4 text-sky-300" />
+                  </span>
+                  <span className="text-[13px] font-medium text-white/95 truncate flex-1">
+                    {project.name}
+                  </span>
+                  <ChevronRight className="size-4 text-white/45 shrink-0" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <IOSDock onOpenApp={onOpenApp} />
+    </div>
+  );
+};
+
+export default IOSHomeScreen;

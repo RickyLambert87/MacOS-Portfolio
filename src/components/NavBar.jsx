@@ -13,7 +13,7 @@ const NavBar = () => {
   }, []);
 
   return (
-    <nav aria-label="macOS menu bar">
+    <nav className="macos-menubar" aria-label="macOS menu bar">
       <div>
         <img src="/images/logo.svg" alt="Apple logo" />
         <p className="font-bold">Ricky&apos;s Portfolio</p>
